@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glotonito Sourdough — Born in Oxford, Baked in Thailand</title>
+  <meta name="description" content="Small-batch sourdough baked once a week in Bangkok, by pre-order only. Orders close Wednesday 20:00, delivered Saturday morning.">
+  <meta property="og:title" content="Glotonito Sourdough">
+  <meta property="og:description" content="Born in Oxford, Baked in Thailand. Baked once a week, by pre-order only.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b2545">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b2545'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23e3a942' stroke-width='3'/%3E%3Cpath d='M24 40 Q32 32 40 24' fill='none' stroke='%23e3a942' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <!-- Set the language before first paint so there is no flash of the wrong one -->
+  <script>
+    (function () {
+      var lang;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
+      } catch (e) {}
+      if (lang !== 'th' && lang !== 'en') {
+        lang = (navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปยังเนื้อหา</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Glotonito Sourdough">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="currentColor"/><circle cx="32" cy="32" r="19" fill="none" stroke="#e3a942" stroke-width="3"/><path d="M24 40 Q32 32 40 24" fill="none" stroke="#e3a942" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="brand-name">Glotonito <em>Sourdough</em></span>
+      </a>
+
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+        </div>
+        <a class="btn btn-gold btn-small" href="#order"><span lang="en">Pre-order</span><span lang="th">สั่งขนมปัง</span></a>
+      </div>
+
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#menu"><span lang="en">Menu</span><span lang="th">เมนู</span></a>
+        <a href="#how"><span lang="en">How to order</span><span lang="th">วิธีสั่ง</span></a>
+        <a href="#care"><span lang="en">Bread care</span><span lang="th">วิธีเก็บ</span></a>
+        <a href="#faq"><span lang="en">FAQ</span><span lang="th">คำถามที่พบบ่อย</span></a>
+        <a href="#contact"><span lang="en">Contact</span><span lang="th">ติดต่อ</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ───────── Hero ───────── -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span lang="en">Small-batch sourdough · Bangkok</span><span lang="th">ซาวร์โดว์โฮมเมด · กรุงเทพฯ</span></p>
+          <h1>
+            <span lang="en">Born in Oxford,<br><em>baked in Thailand.</em></span>
+            <span lang="th">เกิดที่ออกซ์ฟอร์ด<br><em>อบที่ไทย</em></span>
+          </h1>
+          <p class="hero-lead">
+            <span lang="en">Baked once a week, by pre-order only.</span>
+            <span lang="th">อบสัปดาห์ละ 1 รอบ รับพรีออเดอร์เท่านั้นค่ะ</span>
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-gold" href="#order"><span lang="en">Pre-order your loaf</span><span lang="th">สั่งขนมปัง</span></a>
+            <a class="btn btn-ghost" href="#menu"><span lang="en">See the menu</span><span lang="th">ดูเมนู</span></a>
+          </div>
+          <p class="hero-note">
+            <span lang="en">Orders close Wednesday 20:00 · Delivered Saturday morning</span>
+            <span lang="th">ปิดรับวันพุธ 20:00 น. · จัดส่งเช้าวันเสาร์</span>
+          </p>
+        </div>
+
+        <svg class="hero-art" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="186" class="art-ring"/>
+          <circle cx="200" cy="200" r="150" class="art-ring art-ring-soft"/>
+          <g class="art-score">
+            <path d="M110 300 Q200 200 290 100"/>
+            <path d="M138 268 q-34 -10 -44 -44"/><path d="M138 268 q10 34 44 44"/>
+            <path d="M172 232 q-34 -10 -44 -44"/><path d="M172 232 q10 34 44 44"/>
+            <path d="M206 196 q-34 -10 -44 -44"/><path d="M206 196 q10 34 44 44"/>
+            <path d="M240 160 q-34 -10 -44 -44"/><path d="M240 160 q10 34 44 44"/>
+            <path d="M270 126 q-26 -8 -34 -34"/><path d="M270 126 q8 26 34 34"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ───────── Weekly round ───────── -->
+    <section class="section" id="round">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="en">Weekly round</span><span lang="th">รอบส่ง</span></p>
+          <h2><span lang="en">One bake a week</span><span lang="th">อบสัปดาห์ละหนึ่งรอบ</span></h2>
+        </div>
+
+        <div class="round-grid">
+          <article class="round-card">
+            <p class="round-label"><span lang="en">Orders close</span><span lang="th">ปิดรับ</span></p>
+            <p class="round-value"><span lang="en">Wednesday</span><span lang="th">วันพุธ</span></p>
+            <p class="round-detail"><span lang="en">20:00</span><span lang="th">20:00 น.</span></p>
+          </article>
+          <article class="round-card">
+            <p class="round-label"><span lang="en">Delivery</span><span lang="th">จัดส่ง</span></p>
+            <p class="round-value"><span lang="en">Saturday</span><span lang="th">วันเสาร์</span></p>
+            <p class="round-detail"><span lang="en">before 11:00</span><span lang="th">ก่อน 11:00 น.</span></p>
+          </article>
+          <article class="round-card">
+            <p class="round-label"><span lang="en">Where</span><span lang="th">พื้นที่</span></p>
+            <p class="round-value"><span lang="en">Bangkok</span><span lang="th">กรุงเทพฯ</span></p>
+            <p class="round-detail">
+              <span lang="en">By Grab / LINE MAN, fee at cost.<br>Free pickup at SRT Thung Song Hong.</span>
+              <span lang="th">ส่งผ่าน Grab / LINE MAN ค่าส่งตามจริง<br>รับฟรีที่สถานีรถไฟทุ่งสองห้อง</span>
+            </p>
+          </article>
+        </div>
+
+        <p class="aside-note">
+          <span lang="en">Limited loaves each round — first come, first baked.</span>
+          <span lang="th">จำนวนจำกัดต่อรอบ สั่งก่อนได้ก่อนค่ะ</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────── Menu ───────── -->
+    <section class="section section-tint" id="menu">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="en">Menu</span><span lang="th">เมนู</span></p>
+          <h2><span lang="en">Three loaves, two sizes</span><span lang="th">ขนมปังสามแบบ สองขนาด</span></h2>
+        </div>
+
+        <p class="offer">
+          <span class="offer-tag"><span lang="en">Launch offer</span><span lang="th">โปรเปิดตัว</span></span>
+          <span lang="en">10% off our first 4 rounds</span>
+          <span lang="th">ลด 10% สี่รอบแรก</span>
+        </p>
+
+        <div class="menu-grid">
+          <article class="loaf">
+            <h3>
+              <span lang="en">Original</span>
+              <span lang="th">ออริจินัล <small>Original</small></span>
+            </h3>
+            <dl class="prices">
+              <div><dt><span lang="en">Small</span><span lang="th">เล็ก</span> <small><span lang="en">430 g</span><span lang="th">430 ก.</span></small></dt><dd>฿180</dd></div>
+              <div><dt><span lang="en">Large</span><span lang="th">ใหญ่</span> <small><span lang="en">780 g</span><span lang="th">780 ก.</span></small></dt><dd>฿300</dd></div>
+            </dl>
+            <p class="contains"><b><span lang="en">Contains</span><span lang="th">มี</span></b> <span lang="en">wheat</span><span lang="th">ข้าวสาลี</span></p>
+          </article>
+
+          <article class="loaf">
+            <h3>
+              <span lang="en">Whole Grain</span>
+              <span lang="th">โฮลเกรน <small>Whole Grain</small></span>
+            </h3>
+            <dl class="prices">
+              <div><dt><span lang="en">Small</span><span lang="th">เล็ก</span> <small><span lang="en">430 g</span><span lang="th">430 ก.</span></small></dt><dd>฿230</dd></div>
+              <div><dt><span lang="en">Large</span><span lang="th">ใหญ่</span> <small><span lang="en">780 g</span><span lang="th">780 ก.</span></small></dt><dd>฿370</dd></div>
+            </dl>
+            <p class="contains"><b><span lang="en">Contains</span><span lang="th">มี</span></b> <span lang="en">wheat, sesame</span><span lang="th">ข้าวสาลี, งา</span></p>
+          </article>
+
+          <article class="loaf">
+            <h3>
+              <span lang="en">Cranberry &amp; Walnut</span>
+              <span lang="th">แครนเบอร์รี่ &amp; วอลนัท <small>Cranberry &amp; Walnut</small></span>
+            </h3>
+            <dl class="prices">
+              <div><dt><span lang="en">Small</span><span lang="th">เล็ก</span> <small><span lang="en">430 g</span><span lang="th">430 ก.</span></small></dt><dd>฿240</dd></div>
+              <div><dt><span lang="en">Large</span><span lang="th">ใหญ่</span> <small><span lang="en">780 g</span><span lang="th">780 ก.</span></small></dt><dd>฿380</dd></div>
+            </dl>
+            <p class="contains"><b><span lang="en">Contains</span><span lang="th">มี</span></b> <span lang="en">wheat, walnuts</span><span lang="th">ข้าวสาลี, วอลนัท</span></p>
+          </article>
+        </div>
+
+        <p class="aside-note">
+          <span lang="en"><strong>Sliced or whole</strong> — your choice when you order.</span>
+          <span lang="th"><strong>หั่น / ไม่หั่น</strong> เลือกได้ตอนสั่งค่ะ</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────── How to order ───────── -->
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="en">How to order</span><span lang="th">วิธีสั่ง</span></p>
+          <h2><span lang="en">Four steps to fresh bread</span><span lang="th">สี่ขั้นตอน ขนมปังสดใหม่ถึงมือ</span></h2>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3><span lang="en">Fill in the pre-order form</span><span lang="th">กรอกฟอร์มพรีออเดอร์</span></h3>
+            <p><span lang="en">Or message us on LINE. Choose your bread, size, and sliced or not.</span><span lang="th">หรือทักมาทาง LINE เลือกขนมปัง ขนาด หั่น / ไม่หั่น</span></p>
+          </li>
+          <li>
+            <h3><span lang="en">We send your order summary on LINE</span><span lang="th">เราส่งสรุปออเดอร์ทาง LINE</span></h3>
+            <p><span lang="en">Reply “OK” to confirm.</span><span lang="th">ตอบ “OK” เพื่อยืนยัน</span></p>
+          </li>
+          <li>
+            <h3><span lang="en">Pay by PromptPay</span><span lang="th">โอนพร้อมเพย์</span></h3>
+            <p><span lang="en">Then send the slip in LINE.</span><span lang="th">แล้วส่งสลิปในแชท</span></p>
+          </li>
+          <li>
+            <h3><span lang="en">Saturday morning</span><span lang="th">เช้าวันเสาร์</span></h3>
+            <p><span lang="en">Fresh bread at your door or at the pickup point.</span><span lang="th">ขนมปังสดใหม่ถึงมือ ส่งถึงบ้านหรือรับที่จุดรับ</span></p>
+          </li>
+        </ol>
+
+        <div class="info-grid">
+          <article class="info">
+            <h3><span lang="en">Payment</span><span lang="th">การชำระเงิน</span></h3>
+            <p class="info-lead">PromptPay <span data-if="promptPayName" hidden>· <span data-text="promptPayName"></span></span></p>
+            <img class="qr" data-if="promptPayQr" data-src="promptPayQr" alt="PromptPay QR" hidden>
+            <p>
+              <span lang="en">Pay after you receive your order summary. Your loaf is reserved once we've checked the slip. Unpaid orders are released 2 hours after the summary.</span>
+              <span lang="th">โอนหลังได้รับสรุปออเดอร์ ล็อกขนมปังให้เมื่อตรวจสลิปแล้ว ออเดอร์ที่ไม่ชำระภายใน 2 ชม. จะปล่อยคิวให้ท่านถัดไป</span>
+            </p>
+          </article>
+
+          <article class="info">
+            <h3><span lang="en">Delivery &amp; pickup</span><span lang="th">จัดส่งและรับเอง</span></h3>
+            <p>
+              <span lang="en"><strong>Delivery:</strong> Bangkok, Saturday before 11:00, by Grab / LINE MAN — fee at cost.</span>
+              <span lang="th"><strong>จัดส่ง:</strong> ในกรุงเทพฯ วันเสาร์ก่อน 11:00 น. ผ่าน Grab / LINE MAN ค่าส่งตามจริง</span>
+            </p>
+            <p>
+              <span lang="en"><strong>Free pickup:</strong> SRT Thung Song Hong, Saturday morning.</span>
+              <span lang="th"><strong>รับฟรี:</strong> ที่สถานีรถไฟทุ่งสองห้อง เช้าวันเสาร์</span>
+            </p>
+          </article>
+
+          <article class="info">
+            <h3><span lang="en">Changes &amp; refunds</span><span lang="th">เปลี่ยน / ยกเลิก</span></h3>
+            <p>
+              <span lang="en">Change or cancel any time before Wednesday 20:00. After that the dough is already started, so we can't refund — tell us early and we'll move your order to next week.</span>
+              <span lang="th">แก้ไขหรือยกเลิกได้ก่อนพุธ 20:00 น. หลังจากนั้นแป้งเริ่มหมักแล้วจึงคืนเงินไม่ได้ แจ้งล่วงหน้าเพื่อเลื่อนไปรอบถัดไปได้</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Pre-order ───────── -->
+    <section class="order" id="order">
+      <div class="wrap order-inner">
+        <p class="kicker"><span lang="en">Pre-order</span><span lang="th">สั่งขนมปัง</span></p>
+        <h2><span lang="en">Reserve your loaf</span><span lang="th">จองขนมปังของคุณ</span></h2>
+        <p class="order-lead">
+          <span lang="en">Takes 1 minute. We'll send your order summary on LINE before you pay.</span>
+          <span lang="th">ใช้เวลา 1 นาที เราจะส่งสรุปออเดอร์ทาง LINE ก่อนโอน</span>
+        </p>
+
+        <div class="order-actions">
+          <a class="btn btn-gold btn-large" data-if="orderFormUrl" data-href="orderFormUrl" target="_blank" rel="noopener" hidden>
+            <span lang="en">Open the order form</span><span lang="th">เปิดฟอร์มสั่งซื้อ</span>
+          </a>
+          <a class="btn btn-ghost btn-large" data-if="lineUrl" data-href="lineUrl" target="_blank" rel="noopener" hidden>
+            <span lang="en">Order on LINE instead</span><span lang="th">หรือสั่งทาง LINE</span>
+          </a>
+        </div>
+
+        <!-- Shown only until CONFIG.orderFormUrl is set in assets/site.js -->
+        <div class="order-fallback" data-unless="orderFormUrl">
+          <p>
+            <span lang="en">Our online order form is opening soon. Until then, message us to order.</span>
+            <span lang="th">ฟอร์มสั่งซื้อออนไลน์กำลังจะเปิดเร็ว ๆ นี้ ระหว่างนี้ทักมาสั่งได้เลยค่ะ</span>
+          </p>
+          <div class="order-actions">
+            <a class="btn btn-gold btn-large" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-ghost btn-large" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email us</span><span lang="th">อีเมล</span></a>
+          </div>
+        </div>
+
+        <p class="order-deadline">
+          <span lang="en">Orders close Wednesday 20:00</span>
+          <span lang="th">ปิดรับวันพุธ 20:00 น.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ───────── Bread care ───────── -->
+    <section class="section section-tint" id="care">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="en">Bread care</span><span lang="th">วิธีเก็บ</span></p>
+          <h2><span lang="en">Keep it at its best</span><span lang="th">เก็บอย่างไรให้อร่อยนาน</span></h2>
+        </div>
+
+        <div class="care-grid">
+          <article class="care">
+            <h3><span lang="en">Keep it fresh</span><span lang="th">วิธีเก็บ</span></h3>
+            <dl>
+              <dt><span lang="en">Room temp</span><span lang="th">อุณหภูมิห้อง</span></dt>
+              <dd><span lang="en">Best within 2 days, in the paper bag, cut side down. Not in sealed plastic.</span><span lang="th">อร่อยสุดใน 2 วัน เก็บในถุงกระดาษ คว่ำด้านที่หั่นลง ไม่ควรใส่ถุงพลาสติกปิดสนิท</span></dd>
+              <dt><span lang="en">Freezer</span><span lang="th">ช่องแช่แข็ง</span></dt>
+              <dd><span lang="en">Slice on day 1, airtight bag, up to 1 month.</span><span lang="th">หั่นตั้งแต่วันแรก แล้วแช่แข็งในถุงซิปได้ 1 เดือน</span></dd>
+              <dt><span lang="en">Fridge</span><span lang="th">ตู้เย็น</span></dt>
+              <dd><span lang="en">Please don't — bread goes stale fastest there.</span><span lang="th">ไม่แนะนำ เพราะขนมปังจะแห้งแข็งเร็วที่สุด</span></dd>
+              <dt><span lang="en">Any mould</span><span lang="th">ถ้าพบเชื้อรา</span></dt>
+              <dd><span lang="en">Throw the whole loaf away.</span><span lang="th">ทิ้งทั้งก้อน</span></dd>
+            </dl>
+          </article>
+
+          <article class="care">
+            <h3><span lang="en">Warm it up</span><span lang="th">วิธีอุ่น</span></h3>
+            <dl>
+              <dt><span lang="en">Frozen slices</span><span lang="th">แผ่นแช่แข็ง</span></dt>
+              <dd><span lang="en">Toast straight from frozen — toaster, pan or air fryer 180 °C, 3–5 min.</span><span lang="th">ปิ้งจากช่องแช่แข็งได้เลย ใช้เครื่องปิ้ง กระทะ หรือหม้อทอดไร้น้ำมัน 180 °C 3–5 นาที</span></dd>
+              <dt><span lang="en">Whole loaf</span><span lang="th">ทั้งก้อน</span></dt>
+              <dd><span lang="en">Thaw in the bag 2–3 h, then oven 150–180 °C, 10–15 min.</span><span lang="th">ละลายในถุง 2–3 ชม. แล้วอบ 150–180 °C 10–15 นาที</span></dd>
+            </dl>
+          </article>
+
+          <article class="care">
+            <h3><span lang="en">Ways to eat</span><span lang="th">ไอเดียทาน</span></h3>
+            <ul>
+              <li><span lang="en">Olive oil + salt, or butter and jam</span><span lang="th">น้ำมันมะกอก + เกลือ หรือเนยกับแยม</span></li>
+              <li><span lang="en">Thai pork toast with ajad</span><span lang="th">ขนมปังหน้าหมู</span></li>
+              <li><span lang="en">Kra pao &amp; fried egg on toast</span><span lang="th">กะเพราไข่ดาวบนซาวร์โดว์</span></li>
+              <li><span lang="en">Pandan sangkhaya dip</span><span lang="th">สังขยาใบเตย</span></li>
+              <li><span lang="en">Day-3 garlic croutons for soup</span><span lang="th">ครูตองเนยกระเทียม</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Allergy + FAQ ───────── -->
+    <section class="section" id="faq">
+      <div class="wrap faq-layout">
+        <div>
+          <div class="section-head">
+            <p class="kicker"><span lang="en">FAQ</span><span lang="th">คำถามที่พบบ่อย</span></p>
+            <h2><span lang="en">Good to know</span><span lang="th">เรื่องน่ารู้</span></h2>
+          </div>
+
+          <aside class="allergy" id="allergy">
+            <h3><span lang="en">Allergy information</span><span lang="th">ข้อมูลผู้แพ้อาหาร</span></h3>
+            <p>
+              <span lang="en">All breads contain <strong>wheat (gluten)</strong>. Whole Grain contains <strong>sesame</strong>. Cranberry &amp; Walnut contains <strong>walnuts (tree nuts)</strong>. Made in a home kitchen that uses walnuts and sesame.</span>
+              <span lang="th">ทุกชนิดมี<strong>ข้าวสาลี (กลูเตน)</strong> Whole Grain มี<strong>งา</strong> Cranberry &amp; Walnut มี<strong>วอลนัท</strong> ผลิตในครัวที่ใช้วอลนัทและงา</span>
+            </p>
+          </aside>
+        </div>
+
+        <div class="faq-list">
+          <details>
+            <summary><span lang="en">Is it gluten-free?</span><span lang="th">ไม่มีกลูเตนไหม?</span></summary>
+            <p><span lang="en">No — not suitable for coeliac disease or wheat allergy.</span><span lang="th">ไม่ใช่ ไม่เหมาะกับผู้แพ้ข้าวสาลี</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Why is it sour and chewy?</span><span lang="th">ทำไมเปรี้ยวและเหนียว?</span></summary>
+            <p><span lang="en">Long natural fermentation — just our starter, flour, water and salt.</span><span lang="th">มาจากการหมักธรรมชาติ ใช้แค่หัวเชื้อ แป้ง น้ำ เกลือ</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Can you slice it?</span><span lang="th">หั่นให้ไหม?</span></summary>
+            <p><span lang="en">Yes — choose sliced or whole when you order. Whole loaves stay fresh a little longer.</span><span lang="th">ได้ เลือกตอนสั่ง ก้อนเต็มจะสดได้นานกว่า</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">How long does it keep?</span><span lang="th">เก็บได้กี่วัน?</span></summary>
+            <p><span lang="en">Best within 2 days, or slice and freeze up to 1 month.</span><span lang="th">อร่อยสุดใน 2 วัน แช่แข็งได้ 1 เดือน</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Gifts or parties?</span><span lang="th">สั่งเป็นของขวัญได้ไหม?</span></summary>
+            <p><span lang="en">Message us on LINE before Wednesday.</span><span lang="th">ทัก LINE ก่อนวันพุธ</span></p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────── Contact ───────── -->
+    <section class="section section-tint" id="contact">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker"><span lang="en">Contact us</span><span lang="th">ติดต่อเรา</span></p>
+          <h2><span lang="en">Say hello</span><span lang="th">ทักทายกันได้</span></h2>
+        </div>
+
+        <dl class="contact-list">
+          <div data-if="lineUrl" hidden>
+            <dt>LINE <small><span lang="en">fastest</span><span lang="th">เร็วที่สุด</span></small></dt>
+            <dd><a data-href="lineUrl" target="_blank" rel="noopener"><span data-text="lineId"></span></a></dd>
+          </div>
+          <div>
+            <dt>Instagram</dt>
+            <dd><a href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">@glotonito.sourdough</a></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Email</span><span lang="th">อีเมล</span></dt>
+            <dd><a href="mailto:glotonito.sourdough@gmail.com">glotonito.sourdough@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Free pickup</span><span lang="th">รับฟรี</span></dt>
+            <dd><span lang="en">SRT Thung Song Hong, Saturday morning</span><span lang="th">สถานีรถไฟทุ่งสองห้อง เช้าวันเสาร์</span></dd>
+          </div>
+          <div>
+            <dt><span lang="en">Delivery</span><span lang="th">จัดส่ง</span></dt>
+            <dd><span lang="en">Bangkok by Grab / LINE MAN, fee at cost</span><span lang="th">กรุงเทพฯ ผ่าน Grab / LINE MAN ค่าส่งตามจริง</span></dd>
+          </div>
+          <div data-if="chatHours" hidden>
+            <dt><span lang="en">Chat hours</span><span lang="th">เวลาตอบแชท</span></dt>
+            <dd data-text="chatHours"></dd>
+          </div>
+        </dl>
+
+        <p class="aside-note">
+          <span lang="en">We're a tiny home bakery, so we reply as soon as we can — usually within the day.</span>
+          <span lang="th">เบเกอรี่โฮมเมดเล็ก ๆ ตอบกลับเร็วที่สุดภายในวันค่ะ</span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="footer-brand">Glotonito <em>Sourdough</em></p>
+        <p>
+          <span lang="en">Born in Oxford, Baked in Thailand.</span>
+          <span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span>
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li data-if="lineUrl" hidden><a data-href="lineUrl" target="_blank" rel="noopener">LINE <span data-text="lineId"></span></a></li>
+        <li><a href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="mailto:glotonito.sourdough@gmail.com">glotonito.sourdough@gmail.com</a></li>
+        <li><span lang="en">Pickup: SRT Thung Song Hong</span><span lang="th">จุดรับ: สถานีทุ่งสองห้อง</span></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
