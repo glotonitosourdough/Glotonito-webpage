@@ -1,74 +1,149 @@
 /* ─────────────────────────────────────────────────────────────
    Glotonito Sourdough — site settings
-   Fill these in when ready. Anything left as '' stays hidden on
-   the page, so nothing half-finished is ever shown to customers.
+   Fill these in when ready. Anything left as '' stays hidden,
+   so nothing half-finished is ever shown to customers.
    ───────────────────────────────────────────────────────────── */
 var CONFIG = {
-  orderFormUrl: '',   // e.g. 'https://forms.gle/xxxxxxxx'  → turns on the "Open the order form" button
-  lineUrl: '',        // e.g. 'https://line.me/R/ti/p/@yourid' → turns on all LINE buttons and links
-  lineId: '',         // e.g. '@yourid' (the text shown for the LINE link)
-  chatHours: '',      // e.g. '09:00–20:00'
-  promptPayName: '',  // account name shown next to "PromptPay"
-  promptPayQr: ''     // e.g. 'assets/promptpay-qr.png'
+  // LINE Official Account ID, with the @, e.g. '@glotonito'.
+  // When set, "Send order on LINE" opens LINE with the order already typed.
+  lineId: '',
+
+  instagram: 'glotonito.sourdough',
+  email: 'glotonito.sourdough@gmail.com',
+  phone: '',            // shown under Contact when set, e.g. '081 234 5678'
+  chatHours: '',        // e.g. '09:00–20:00'
+
+  // Weekly round (Thailand time). Orders close Wednesday 20:00, bread arrives Sunday.
+  firstRound: { opens: '2027-01-03', closes: '2027-01-06', delivery: '2027-01-10' },
+  closeDay: 3,          // 0 = Sunday … 3 = Wednesday
+  closeHour: 20,        // 20:00
+  deliveryDaysAfterClose: 4,   // Wednesday + 4 = Sunday
+  deliveryWindow: { en: '', th: '' },   // e.g. { en: 'before 12:00', th: 'ก่อนเที่ยง' }
+
+  pickup: { en: 'SRT Thung Song Hong station', th: 'สถานีรถไฟทุ่งสองห้อง' },
+
+  promptPayName: '',    // account name shown next to PromptPay
+  promptPayQr: ''       // e.g. 'assets/promptpay-qr.png'
 };
 
-(function () {
+/* ─────────── Nothing below needs changing for everyday edits ─────────── */
+var SITE = (function () {
   var root = document.documentElement;
+  var listeners = [];
 
-  /* ---------- settings → page ---------- */
   function each(selector, fn) {
     Array.prototype.forEach.call(document.querySelectorAll(selector), fn);
   }
-  each('[data-href]', function (el) {
-    var v = CONFIG[el.getAttribute('data-href')];
-    if (v) el.setAttribute('href', v);
-  });
-  each('[data-src]', function (el) {
-    var v = CONFIG[el.getAttribute('data-src')];
-    if (v) el.setAttribute('src', v);
-  });
-  each('[data-text]', function (el) {
-    el.textContent = CONFIG[el.getAttribute('data-text')] || '';
-  });
-  each('[data-if]', function (el) {
-    el.hidden = !CONFIG[el.getAttribute('data-if')];
-  });
-  each('[data-unless]', function (el) {
-    el.hidden = !!CONFIG[el.getAttribute('data-unless')];
-  });
+  function lang() { return root.lang === 'th' ? 'th' : 'en'; }
+
+  /* ---------- settings → page ---------- */
+  var derived = {
+    lineUrl: CONFIG.lineId ? 'https://line.me/R/ti/p/' + encodeURIComponent(CONFIG.lineId) : '',
+    instagramUrl: 'https://www.instagram.com/' + CONFIG.instagram + '/',
+    instagramDm: 'https://ig.me/m/' + CONFIG.instagram,
+    emailUrl: 'mailto:' + CONFIG.email,
+    phoneUrl: CONFIG.phone ? 'tel:' + CONFIG.phone.replace(/[^0-9+]/g, '') : ''
+  };
+  function setting(key) { return key in derived ? derived[key] : CONFIG[key]; }
+
+  each('[data-href]', function (el) { var v = setting(el.getAttribute('data-href')); if (v) el.setAttribute('href', v); });
+  each('[data-src]', function (el) { var v = setting(el.getAttribute('data-src')); if (v) el.setAttribute('src', v); });
+  each('[data-text]', function (el) { el.textContent = setting(el.getAttribute('data-text')) || ''; });
+  each('[data-if]', function (el) { el.hidden = !setting(el.getAttribute('data-if')); });
+  each('[data-unless]', function (el) { el.hidden = !!setting(el.getAttribute('data-unless')); });
+
+  /* ---------- this week's round (always in Thailand time) ---------- */
+  var BKK = 7 * 3600 * 1000;
+  function bkkDate(isoDay, hour) {              // a Thailand wall-clock time → real Date
+    var p = isoDay.split('-');
+    return new Date(Date.UTC(+p[0], p[1] - 1, +p[2], hour || 0) - BKK);
+  }
+  function round() {
+    var now = new Date();
+    var f = CONFIG.firstRound;
+    var opens = bkkDate(f.opens, 0);
+    var firstClose = bkkDate(f.closes, CONFIG.closeHour);
+    if (now < firstClose) {
+      return { first: true, notOpenYet: now < opens, opens: opens, closes: firstClose, delivery: bkkDate(f.delivery, 9) };
+    }
+    var t = new Date(now.getTime() + BKK);       // Thailand wall clock, read with getUTC*
+    var ahead = (CONFIG.closeDay - t.getUTCDay() + 7) % 7;
+    var close = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate() + ahead, CONFIG.closeHour) - BKK);
+    if (close <= now) close = new Date(close.getTime() + 7 * 864e5);
+    return { first: false, notOpenYet: false, closes: close, delivery: new Date(close.getTime() + CONFIG.deliveryDaysAfterClose * 864e5) };
+  }
+  function fmt(date, withTime, l) {
+    var o = { timeZone: 'Asia/Bangkok', weekday: 'short', day: 'numeric', month: 'short' };
+    if (withTime) { o.hour = '2-digit'; o.minute = '2-digit'; o.hour12 = false; }
+    try {
+      var s = new Intl.DateTimeFormat(l === 'th' ? 'th-TH' : 'en-GB', o).format(date).replace(/^([^\s,]+),/, '$1');
+      return l === 'th' && withTime ? s + ' น.' : s;
+    } catch (e) { return date.toDateString(); }
+  }
+
+  function paintRound() {
+    var r = round(), out = { en: '', th: '' };
+    var win = CONFIG.deliveryWindow || {};
+    ['en', 'th'].forEach(function (l) {
+      var close = fmt(r.closes, true, l), day = fmt(r.delivery, false, l);
+      var w = win[l] ? ' ' + win[l] : '';
+      if (r.notOpenYet) {
+        out[l] = l === 'th'
+          ? 'รอบแรก: เปิดรับ ' + fmt(r.opens, false, l) + ' ปิดรับ ' + close + ' ส่ง ' + day + w
+          : 'First round: orders open ' + fmt(r.opens, false, l) + ', close ' + close + '. Bread arrives ' + day + w + '.';
+      } else {
+        out[l] = l === 'th'
+          ? 'สั่งภายใน ' + close + ' รับขนมปัง ' + day + w
+          : 'Order by ' + close + '. Bread arrives ' + day + w + '.';
+      }
+    });
+    each('[data-round]', function (el) {
+      var l = el.getAttribute('lang') || lang();
+      el.textContent = out[l];
+    });
+    each('[data-delivery-day]', function (el) {
+      el.textContent = fmt(r.delivery, false, el.getAttribute('lang') || lang());
+    });
+    return r;
+  }
 
   /* ---------- language toggle ---------- */
   var META = {
     en: {
-      title: 'Glotonito Sourdough — Born in Oxford, Baked in Thailand',
-      description: 'Small-batch sourdough baked once a week in Bangkok, by pre-order only. Orders close Wednesday 20:00, delivered Saturday morning.'
+      title: 'Glotonito Sourdough · Born in Oxford, baked in Thailand',
+      description: 'Small-batch sourdough baked once a week in Bangkok, by pre-order. Orders close Wednesday 20:00, bread arrives Sunday.'
     },
     th: {
-      title: 'Glotonito Sourdough — เกิดที่ออกซ์ฟอร์ด อบที่ไทย',
-      description: 'ซาวร์โดว์โฮมเมด อบสัปดาห์ละ 1 รอบในกรุงเทพฯ รับพรีออเดอร์เท่านั้น ปิดรับวันพุธ 20:00 น. จัดส่งเช้าวันเสาร์'
+      title: 'Glotonito Sourdough · เกิดที่ออกซ์ฟอร์ด อบที่ไทย',
+      description: 'ซาวร์โดว์โฮมเมด อบสัปดาห์ละรอบในกรุงเทพฯ รับพรีออเดอร์ ปิดรับวันพุธ 20:00 น. ส่งวันอาทิตย์'
     }
   };
 
-  function setLang(lang, remember) {
-    if (lang !== 'th') lang = 'en';
-    root.lang = lang;
-    document.title = META[lang].title;
+  function setLang(l, remember) {
+    if (l !== 'th') l = 'en';
+    root.lang = l;
+    document.title = META[l].title;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', META[lang].description);
+    if (desc) desc.setAttribute('content', META[l].description);
     each('[data-set-lang]', function (btn) {
-      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === lang));
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === l));
     });
-    if (remember) {
-      try { localStorage.setItem('glotonito-lang', lang); } catch (e) {}
-    }
+    if (remember) { try { localStorage.setItem('glotonito-lang', l); } catch (e) {} }
+    listeners.forEach(function (fn) { fn(l); });
   }
 
   each('[data-set-lang]', function (btn) {
-    btn.addEventListener('click', function () {
-      setLang(btn.getAttribute('data-set-lang'), true);
-    });
+    btn.addEventListener('click', function () { setLang(btn.getAttribute('data-set-lang'), true); });
   });
 
-  // The inline script in <head> already chose the language; sync the UI to it.
-  setLang(root.lang, false);
+  paintRound();
+  setLang(root.lang, false);   // the inline script in <head> already chose the language
+
+  return {
+    lang: lang,
+    round: round,
+    fmt: fmt,
+    setting: setting,
+    onLang: function (fn) { listeners.push(fn); }
+  };
 })();
