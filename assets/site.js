@@ -136,6 +136,39 @@ var SITE = (function () {
     btn.addEventListener('click', function () { setLang(btn.getAttribute('data-set-lang'), true); });
   });
 
+  // ── Menu tabs: Sourdough / Focaccia / Bagel ──
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('.menu-tabs [role="tab"]'));
+    if (!tabs.length) return;
+    function show(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t, false); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); show(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    function fromHash() {
+      var m = { '#focaccia': 'tab-focaccia', '#bagel': 'tab-bagel', '#sourdough': 'tab-sourdough' }[location.hash];
+      if (m) { show(document.getElementById(m), false); document.getElementById('menu').scrollIntoView(); }
+    }
+    // "Order", "Build your order" and the basket bar always open the Sourdough tab
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#menu"], a[href="#basket"]');
+      if (a) show(tabs[0], false);
+    });
+    window.addEventListener('hashchange', fromHash);
+    fromHash();
+  })();
+
   paintRound();
   setLang(root.lang, false);   // the inline script in <head> already chose the language
 

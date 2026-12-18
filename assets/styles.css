@@ -227,13 +227,26 @@ p { margin: 0 0 1em; }
   .bar-cta { background: var(--patch); color: var(--navy); border-radius: 999px; padding: 7px 14px; font-size: 15px; white-space: nowrap; }
 }
 
-/* ───────── Story ───────── */
+/* ───────── Menu tabs ───────── */
+.menu-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; background: var(--patch); border-radius: 999px; margin: 0 0 28px; }
+.menu-tabs button {
+  font: 600 17px var(--sans); color: var(--navy); background: transparent; border: 0; cursor: pointer;
+  padding: 10px 22px; min-height: 44px; border-radius: 999px;
+}
+.menu-tabs button:hover { background: rgba(0, 33, 71, .08); }
+.menu-tabs button[aria-selected="true"] { background: var(--navy); color: var(--cream); }
+.menu-tabs button:focus-visible { outline: 3px solid var(--crust); outline-offset: 2px; }
+.panel-intro { color: var(--muted); max-width: 40em; margin: 0 0 24px; }
+.menu-panel h3 { font-size: clamp(26px, 3vw, 34px); }
+.menu-panel p { max-width: 34em; }
+.menu-panel .eyebrow { display: inline-block; background: var(--patch); color: var(--crust); border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: 14px; letter-spacing: .04em; margin: 0 0 10px; }
 .soon-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .soon-pic { border-radius: 26px; aspect-ratio: 1 / 1; object-fit: cover; width: 100%; }
-.soon p { max-width: 34em; }
-.soon .eyebrow { display: inline-block; background: var(--patch); color: var(--crust); border-radius: 999px; padding: 4px 14px; font-weight: 600; font-size: 14px; letter-spacing: .04em; margin: 0 0 10px; }
+.soon-card { border: 1px solid var(--line); border-radius: 26px; padding: clamp(24px, 4vw, 44px); max-width: 640px; }
+.soon-card .eyebrow { background: var(--navy); color: var(--cream); }
 .soon-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 @media (max-width: 760px) { .soon-grid { grid-template-columns: 1fr; } .soon-pic { max-width: 440px; order: -1; } }
+@media (max-width: 420px) { .menu-tabs { display: flex; } .menu-tabs button { flex: 1; padding-inline: 10px; } }
 
 /* ───────── How the week works ───────── */
 .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 4vw, 56px); counter-reset: none; }
