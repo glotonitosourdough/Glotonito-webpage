@@ -135,12 +135,20 @@
     <section class="section" id="menu">
       <div class="wrap">
         <div class="section-head">
-          <h2><span lang="en">This week’s loaves</span><span lang="th">ขนมปังรอบนี้</span></h2>
-          <p>
-            <span lang="en">Choose a size and how you’d like it, then add it to your order. Every loaf comes full or half.</span>
-            <span lang="th">เลือกขนาดและแบบหั่นหรือไม่หั่น แล้วกดเพิ่มลงออเดอร์ ทุกแบบมีทั้งเต็มก้อนและครึ่งก้อน</span>
-          </p>
+          <h2><span lang="en">Our menu</span><span lang="th">เมนูของเรา</span></h2>
         </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Menu">
+          <button type="button" role="tab" id="tab-sourdough" aria-controls="panel-sourdough" aria-selected="true"><span lang="en">Sourdough</span><span lang="th">ซาวร์โดว์</span></button>
+          <button type="button" role="tab" id="tab-focaccia" aria-controls="panel-focaccia" aria-selected="false" tabindex="-1"><span lang="en">Focaccia</span><span lang="th">โฟคาชชา</span></button>
+          <button type="button" role="tab" id="tab-bagel" aria-controls="panel-bagel" aria-selected="false" tabindex="-1"><span lang="en">Bagel</span><span lang="th">เบเกิล</span></button>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-sourdough" aria-labelledby="tab-sourdough">
+        <p class="panel-intro">
+          <span lang="en">Choose a size and how you’d like it, then add it to your order. Every loaf comes full or half.</span>
+          <span lang="th">เลือกขนาดและแบบหั่นหรือไม่หั่น แล้วกดเพิ่มลงออเดอร์ ทุกแบบมีทั้งเต็มก้อนและครึ่งก้อน</span>
+        </p>
 
         <div class="order-grid">
           <!-- Copy of the menu for search engines; menu.js redraws it from assets/menu.js when the page opens -->
@@ -211,28 +219,43 @@
             </div>
           </aside>
         </div>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-focaccia" aria-labelledby="tab-focaccia" hidden>
+          <div class="soon-grid">
+            <div>
+              <p class="eyebrow"><span lang="en">Contact to order</span><span lang="th">ทักมาสั่งได้เลย</span></p>
+              <h3><span lang="en">Fancy focaccia</span><span lang="th">โฟคาชชา</span></h3>
+              <p>
+                <span lang="en">Soft, airy trays topped with roasted cherry tomatoes, olives, rosemary and pesto. It isn’t in the weekly order builder yet, so send us a message to order a tray. Pesto can contain nuts and cheese, so ask us about allergens.</span>
+                <span lang="th">โฟคาชชาเนื้อนุ่มฟู โรยหน้ามะเขือเทศเชอร์รี่อบ มะกอก โรสแมรี่ และเพสโต้ ยังไม่อยู่ในรอบสั่งประจำสัปดาห์ ทักมาสั่งได้เลยค่ะ เพสโต้อาจมีถั่วและชีส สอบถามเรื่องสารก่อภูมิแพ้ได้ค่ะ</span>
+              </p>
+              <div class="soon-actions">
+                <a class="btn btn-line" data-if="lineId" hidden data-href="lineUrl" target="_blank" rel="noopener"><span lang="en">Message us on LINE</span><span lang="th">ทักทาง LINE</span></a>
+                <a class="btn" data-href="instagramDm" href="https://ig.me/m/glotonito.sourdough" target="_blank" rel="noopener"><span lang="en">Message us on Instagram</span><span lang="th">ทักทาง Instagram</span></a>
+              </div>
+            </div>
+            <img class="soon-pic" src="assets/photos/focaccia.jpg" alt="Three trays of focaccia: pesto and tomato, black olive and rosemary, cherry tomato and rosemary" width="900" height="938" loading="lazy">
+          </div>
+        </div>
+
+        <div class="menu-panel" role="tabpanel" id="panel-bagel" aria-labelledby="tab-bagel" hidden>
+          <div class="soon-card">
+            <p class="eyebrow"><span lang="en">Contact to order</span><span lang="th">ทักมาสั่งได้เลย</span></p>
+            <h3><span lang="en">Bagels</span><span lang="th">เบเกิล</span></h3>
+            <p>
+              <span lang="en">Bagels are joining the menu. You’ll be able to pick flavours here soon. For now, send us a message to order.</span>
+              <span lang="th">เบเกิลกำลังจะมาในเมนู เร็ว ๆ นี้จะเลือกรสชาติได้ที่นี่ ตอนนี้ทักมาสั่งได้เลย</span>
+            </p>
+            <div class="soon-actions">
+              <a class="btn btn-line" data-if="lineId" hidden data-href="lineUrl" target="_blank" rel="noopener"><span lang="en">Message us on LINE</span><span lang="th">ทักทาง LINE</span></a>
+              <a class="btn" data-href="instagramDm" href="https://ig.me/m/glotonito.sourdough" target="_blank" rel="noopener"><span lang="en">Message us on Instagram</span><span lang="th">ทักทาง Instagram</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ───────── Story ───────── -->
-    <!-- ───────── Coming next: focaccia (message to order, not in the weekly basket) ───────── -->
-    <section class="section soon" id="focaccia">
-      <div class="wrap soon-grid">
-        <div>
-          <p class="eyebrow"><span lang="en">Coming next</span><span lang="th">เมนูใหม่เร็ว ๆ นี้</span></p>
-          <h2><span lang="en">Fancy focaccia</span><span lang="th">โฟคาชชา</span></h2>
-          <p>
-            <span lang="en">Soft, airy trays topped with roasted cherry tomatoes, olives, rosemary and pesto. Focaccia isn’t in the weekly order yet, so send us a message to order one. Pesto can contain nuts and cheese, so ask us about allergens.</span>
-            <span lang="th">โฟคาชชาเนื้อนุ่มฟู โรยหน้ามะเขือเทศเชอร์รี่อบ มะกอก โรสแมรี่ และเพสโต้ ยังไม่อยู่ในรอบสั่งประจำสัปดาห์ ทักมาสั่งได้เลยค่ะ เพสโต้อาจมีถั่วและชีส สอบถามเรื่องสารก่อภูมิแพ้ได้ค่ะ</span>
-          </p>
-          <div class="soon-actions">
-            <a class="btn btn-line" data-if="lineId" hidden data-href="lineUrl" target="_blank" rel="noopener"><span lang="en">Message us on LINE</span><span lang="th">ทักทาง LINE</span></a>
-            <a class="btn" data-href="instagramDm" href="https://ig.me/m/glotonito.sourdough" target="_blank" rel="noopener"><span lang="en">Message us on Instagram</span><span lang="th">ทักทาง Instagram</span></a>
-          </div>
-        </div>
-        <img class="soon-pic" src="assets/photos/focaccia.jpg" alt="Three trays of focaccia: pesto and tomato, black olive and rosemary, cherry tomato and rosemary" width="900" height="938" loading="lazy">
-      </div>
-    </section>
 
 
 

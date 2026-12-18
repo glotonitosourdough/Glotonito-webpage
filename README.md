@@ -30,9 +30,9 @@ Open `assets/menu.js`. Each loaf is one block:
 - A loaf with no photo shows a simple drawn loaf until you add one. Use real photos only.
 - Allergen words live in `WORDS` at the bottom of the same file.
 
-## Focaccia (message to order)
+## Menu tabs: Sourdough, Focaccia, Bagel
 
-The "Coming next: Fancy focaccia" section in `index.html` (`id="focaccia"`) sends people to LINE or Instagram. It isn't in the order builder. To sell it weekly later, add it to `assets/menu.js` and delete that section.
+The menu has three tabs. **Sourdough** holds the order builder (loaves from `assets/menu.js`). **Focaccia** (`id="panel-focaccia"`) and **Bagel** (`id="panel-bagel"`) are "contact to order" for now: their buttons go to LINE (once `lineId` is set) or Instagram. Edit their text in `index.html`. Links ending in `#focaccia` or `#bagel` open that tab. To let customers pick focaccia or bagel flavours later, they can get their own list in the order builder.
 
 ## Fill in the settings
 
