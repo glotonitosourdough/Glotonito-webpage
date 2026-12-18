@@ -9,7 +9,7 @@ One static page in English and Thai, served by GitHub Pages. There's no build st
 | `assets/site.js` | **Settings** (LINE ID, round dates, pickup, PromptPay) and the language toggle |
 | `assets/order.js` | The order builder: basket, total and the "Send order on LINE" message |
 | `assets/styles.css` | Look and colours (Jamonito office palette) |
-| `assets/glo.svg` | Glo, the bakery pup |
+| `assets/loaf-line.png` | Mai's one-line loaf drawing, in cream, under the top photo |
 | `assets/photos/` | Real loaf photos, square, about 900 px |
 
 ## Change the menu
