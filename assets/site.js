@@ -6,7 +6,7 @@
 var CONFIG = {
   // LINE Official Account ID, with the @, e.g. '@glotonito'.
   // When set, "Send order on LINE" opens LINE with the order already typed.
-  lineId: '',
+  lineId: '@glotonito',
 
   instagram: 'glotonito.sourdough',
   email: 'glotonito.sourdough@gmail.com',

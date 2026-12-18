@@ -313,3 +313,6 @@ p { margin: 0 0 1em; }
 .footer-row p { margin: 0; }
 .footer-brand { font-family: 'Lora', serif; letter-spacing: .18em; font-weight: 600; margin-right: 8px; color: #fff; }
 @media (min-width: 961px) { .site-footer { padding-bottom: 22px; } }
+
+.contact-list .line-qr { display: block; width: 132px; height: 132px; margin-top: 10px; border-radius: 10px; background: #fff; padding: 8px; }
+.contact-list .line-qr-note { display: block; font-size: 13px; opacity: .85; margin-top: 6px; }
