@@ -343,7 +343,7 @@
     };
     function paintLine(l) {
       if (!CONFIG.lineId) return;
-      const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?text=' + encodeURIComponent(FORM[l]);
+      const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?' + encodeURIComponent(FORM[l]);
       document.querySelectorAll('[data-order-line]').forEach(a => { a.href = url; });
     }
 
