@@ -28,7 +28,7 @@ var MENU = [
   {
     id: 'wholegrain',
     onMenu: true,
-    name: { en: 'Whole grain', th: 'โฮลเกรน' },
+    name: { en: 'Multigrain', th: 'มัลติเกรน' },   // renamed from Whole grain, Dec 18
     blurb: {
       en: 'Nutty and hearty, made with whole grains.',
       th: 'หอมธัญพืช เนื้อแน่นกำลังดี'

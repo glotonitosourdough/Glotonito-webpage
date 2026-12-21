@@ -122,9 +122,10 @@ var SITE = (function () {
   function setLang(l, remember) {
     if (l !== 'th') l = 'en';
     root.lang = l;
-    document.title = META[l].title;
+    // Each page can set its own title in <html data-title-en … data-desc-th>; the home page uses META
+    document.title = root.getAttribute('data-title-' + l) || META[l].title;
     var desc = document.querySelector('meta[name="description"]');
-    if (desc) desc.setAttribute('content', META[l].description);
+    if (desc) desc.setAttribute('content', root.getAttribute('data-desc-' + l) || META[l].description);
     each('[data-set-lang]', function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === l));
     });
@@ -157,7 +158,7 @@ var SITE = (function () {
       });
     });
     function fromHash() {
-      var m = { '#focaccia': 'tab-focaccia', '#bagel': 'tab-bagel', '#sourdough': 'tab-sourdough' }[location.hash];
+      var m = { '#sourdough': 'tab-sourdough', '#other': 'tab-other', '#focaccia': 'tab-other', '#bagel': 'tab-other', '#drinks': 'tab-drinks' }[location.hash];
       if (m) { show(document.getElementById(m), false); document.getElementById('menu').scrollIntoView(); }
     }
     // "Order", "Build your order" and the basket bar always open the Sourdough tab

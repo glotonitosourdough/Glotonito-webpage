@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-title-en="Pre-order dates · Glotonito Sourdough" data-title-th="รอบสั่ง · Glotonito Sourdough" data-desc-en="Glotonito pre-order dates: order and pay by Wednesday 20:00, bread on Sunday. Prices and the order calendar for the year." data-desc-th="รอบสั่งล่วงหน้า Glotonito สั่งและชำระภายในพุธ 20:00 น. รับขนมปังวันอาทิตย์ พร้อมปฏิทินทั้งปี">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pre-order dates · Glotonito Sourdough</title>
+  <meta name="description" content="This week's Glotonito sourdough: order and pay by Wednesday 20:00, bread on Sunday. Prices and the order calendar for the year.">
+  <meta property="og:title" content="This week at Glotonito Sourdough">
+  <meta property="og:description" content="Order by Wednesday 20:00, bread on Sunday. Prices and the order calendar.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://glotonitosourdough.github.io/Glotonito-webpage/assets/photos/hero-loaf.jpg">
+  <meta property="og:url" content="https://glotonitosourdough.github.io/Glotonito-webpage/this-week.html">
+  <link rel="canonical" href="https://glotonitosourdough.github.io/Glotonito-webpage/this-week.html">
+  <meta name="theme-color" content="#002147">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23002147'/%3E%3Cpath d='M14 40c0-11 8-19 18-19s18 8 18 19v3H14z' fill='none' stroke='%23FEEDD3' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M25 31c4-3 10-3 14 0' fill='none' stroke='%23FEEDD3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var lang;
+      try {
+        var q = new URLSearchParams(location.search).get('lang');
+        lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
+      } catch (e) {}
+      if (lang !== 'th' && lang !== 'en') {
+        lang = (navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+      }
+      document.documentElement.lang = lang;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- Styles for this page only. Colours come from assets/styles.css -->
+  <style>
+    .tw { padding: 18px 0 28px; }
+    .tw h1 { font-size: clamp(28px, 7vw, 40px); margin: 0 0 12px; }
+    .tw h2 { font-size: 22px; margin: 26px 0 10px; }
+    .now { background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px; }
+    .now-row { display: flex; gap: 10px; }
+    .now-box { flex: 1; background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; }
+    .now-label { font-size: 13px; color: var(--wheat); display: block; }
+    .now-date { font: 600 20px/1.25 var(--serif); color: #fff; display: block; margin-top: 2px; }
+    .now-time { font-size: 15px; color: var(--patch); }
+    .now-note { margin: 10px 0 0; font-size: 14px; color: var(--patch); }
+    .now-note a { color: #fff; }
+    .tw-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .tw-btns .btn { flex: 1 1 160px; }
+    .notice { background: var(--patch); color: var(--navy); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; font-weight: 500; }
+
+
+    .cal { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .cal-head strong { font: 600 18px var(--serif); color: var(--navy); }
+    .cal-nav { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--cream); color: var(--navy); font-size: 20px; cursor: pointer; }
+    .cal-nav:disabled { opacity: .35; cursor: default; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }
+    .cal-dow { font-size: 12px; color: var(--muted); padding: 2px 0; }
+    .cal-day { position: relative; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 15px; color: var(--ink); }
+    .cal-day.out { visibility: hidden; }
+    .cal-day.past { color: #b9b1a6; }
+    .cal-day.close { background: var(--patch); color: var(--crust); font-weight: 700; box-shadow: inset 0 0 0 2px var(--crust); }
+    .cal-day.deliver { background: var(--navy); color: #fff; font-weight: 700; }
+    .cal-day.today::after { content: ''; position: absolute; left: 25%; right: 25%; bottom: 4px; height: 3px; border-radius: 3px; background: var(--line-green); }
+    .cal-day.this-round { outline: 3px solid var(--line-green); outline-offset: 1px; }
+    .cal-key { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+    .cal-key i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 6px; }
+    .k-close { background: var(--patch); box-shadow: inset 0 0 0 2px var(--crust); }
+    .k-deliver { background: var(--navy); }
+    .k-today { background: var(--line-green); height: 4px !important; vertical-align: 2px !important; }
+    .cal-today { margin-top: 10px; width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--wheat); color: var(--navy); font: 600 15px var(--sans); cursor: pointer; }
+
+    .rules { margin: 0; padding-left: 20px; }
+    .rules li { margin-bottom: 4px; }
+    .tw-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .tw-links .btn { flex: 1 1 160px; }
+    .btn-outline { background: transparent; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+    .tw-page .site-footer { padding-bottom: 22px; }
+    @media (min-width: 760px) { .tw .wrap { width: min(720px, 100% - 32px); } }
+  </style>
+</head>
+<body class="tw-page plain">
+  <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปยังเนื้อหา</span></a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./" aria-label="Glotonito Sourdough home">
+        <span class="brand-name">GLOTONITO</span>
+        <span class="brand-sub">SOURDOUGH · EST. 2026</span>
+      </a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="./"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="menu.html"><span lang="en">Menu</span><span lang="th">เมนู</span></a>
+        <a href="this-week.html" aria-current="page"><span lang="en">Pre-order dates</span><span lang="th">รอบสั่ง</span></a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
+          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="tw" id="main">
+    <div class="wrap">
+      <h1><span lang="en">Pre-order dates</span><span lang="th">รอบสั่งล่วงหน้า</span></h1>
+      <p class="notice" id="notice" hidden></p>
+
+      <!-- This round: filled in from ROUNDS below -->
+      <section class="now" aria-live="polite">
+        <div class="now-row">
+          <div class="now-box">
+            <span class="now-label"><span lang="en">Order and pay by</span><span lang="th">สั่งและชำระภายใน</span></span>
+            <span class="now-date" id="now-close">–</span>
+            <span class="now-time"><span lang="en">20:00</span><span lang="th">20:00 น.</span></span>
+          </div>
+          <div class="now-box">
+            <span class="now-label"><span lang="en">Bread on</span><span lang="th">รับขนมปัง</span></span>
+            <span class="now-date" id="now-deliver">–</span>
+            <span class="now-time"><span lang="en">Sunday</span><span lang="th">วันอาทิตย์</span></span>
+          </div>
+        </div>
+        <p class="now-note" id="now-open" hidden></p>
+        <p class="now-note"><span lang="en">Dates can move a little some weeks. We post any change on <a href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram</a>.</span><span lang="th">บางสัปดาห์วันอาจเลื่อนเล็กน้อย เราแจ้งทาง <a href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram</a></span></p>
+        <div class="tw-btns">
+          <a class="btn btn-line" data-order-line href="https://line.me/R/ti/p/%40glotonito" target="_blank" rel="noopener"><span lang="en">Order on LINE</span><span lang="th">สั่งทาง LINE</span></a>
+        </div>
+      </section>
+
+      <h2><span lang="en">Order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></h2>
+      <div class="cal">
+        <div class="cal-head">
+          <button class="cal-nav" id="cal-prev" type="button" aria-label="Previous month">‹</button>
+          <strong id="cal-title"></strong>
+          <button class="cal-nav" id="cal-next" type="button" aria-label="Next month">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-key">
+          <span><i class="k-close"></i><span lang="en">Orders close 20:00</span><span lang="th">ปิดรับ 20:00 น.</span></span>
+          <span><i class="k-deliver"></i><span lang="en">Bread day</span><span lang="th">วันส่งขนมปัง</span></span>
+          <span><i class="k-today"></i><span lang="en">Today</span><span lang="th">วันนี้</span></span>
+        </div>
+        <button class="cal-today" id="cal-today" type="button"><span lang="en">Back to this month</span><span lang="th">กลับมาเดือนนี้</span></button>
+      </div>
+
+      <h2><span lang="en">The rules</span><span lang="th">กติกา</span></h2>
+      <ul class="rules">
+        <li><span lang="en">Order, pay or cancel by Wednesday 20:00.</span><span lang="th">สั่ง ชำระเงิน หรือยกเลิก ได้ถึงวันพุธ 20:00 น.</span></li>
+        <li><span lang="en">Your order is confirmed once paid.</span><span lang="th">ออเดอร์ยืนยันเมื่อชำระแล้ว</span></li>
+        <li><span lang="en">Bread on Sunday: free pickup at SRT Thung Song Hong station, or delivery in Bangkok by Grab or LINE MAN at cost.</span><span lang="th">รับขนมปังวันอาทิตย์ รับฟรีที่สถานีรถไฟทุ่งสองห้อง หรือจัดส่งในกรุงเทพฯ ผ่าน Grab หรือ LINE MAN ค่าส่งตามจริง</span></li>
+      </ul>
+
+      <h2><span lang="en">Loaves and prices</span><span lang="th">ขนมปังและราคา</span></h2>
+      <div class="price-box">
+      <table class="prices">
+        <thead><tr><th><span lang="en">Item</span><span lang="th">รายการ</span></th><th class="p"><span lang="en">Full</span><span lang="th">เต็มก้อน</span></th><th class="p"><span lang="en">Half</span><span lang="th">ครึ่งก้อน</span></th></tr></thead>
+        <!-- Plain copy for search engines and old phones; the script redraws it from THIS_WEEK + assets/menu.js -->
+        <tbody data-price-rows>
+          <tr><td>Original · ออริจินัล</td><td class="p">฿290</td><td class="p">฿175</td></tr>
+          <tr><td>Multigrain · มัลติเกรน</td><td class="p">฿310</td><td class="p">฿185</td></tr>
+          <tr><td>Sesame · งา</td><td class="p">฿310</td><td class="p">฿185</td></tr>
+          <tr><td>Walnut cranberry · วอลนัทแครนเบอร์รี่</td><td class="p">฿365</td><td class="p">฿230</td></tr>
+          <tr><td>Cheddar jalapeño · เชดดาร์ฮาลาปิโน่</td><td class="p">฿365</td><td class="p">฿230</td></tr>
+        </tbody>
+      </table>
+      <ul class="price-notes">
+        <li><span lang="en">Prices don’t include delivery. We deliver by Grab or LINE MAN, or pick up free on Sunday morning at SRT Thung Song Hong station.</span><span lang="th">ราคายังไม่รวมค่าจัดส่ง จัดส่งผ่าน Grab หรือ LINE MAN หรือรับฟรีเช้าวันอาทิตย์ที่สถานีรถไฟทุ่งสองห้อง</span></li>
+        <li><span lang="en">Order more than 10 loaves: free delivery in Bangkok.</span><span lang="th">สั่งมากกว่า 10 ก้อน ส่งฟรีในกรุงเทพฯ</span></li>
+        <li><span lang="en">Sliced or whole, your choice. All loaves contain wheat (gluten).</span><span lang="th">เลือกหั่นหรือไม่หั่นได้ ทุกก้อนมีข้าวสาลี (กลูเตน)</span></li>
+      </ul>
+      </div>
+
+      <div class="tw-links">
+        <a class="btn btn-outline" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener"><span lang="en">Instagram</span><span lang="th">Instagram</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p><span class="footer-brand">GLOTONITO</span> <span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>
+      <p><a href="./" style="color:inherit"><span lang="en">Main website</span><span lang="th">หน้าหลัก</span></a></p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       EDIT HERE. This is the only part that changes week to week.
+
+       ROUNDS : one line per weekly round: [orders close (20:00), bread day].
+                To move a week, change its two dates. To skip a week, delete its line.
+       firstOpen : the day the very first round opens for orders.
+       loaves  : which loaves are on, by their id in assets/menu.js
+       names   : a different name for this page only
+       soldOut : ids of loaves sold out this week
+       note    : a short line at the top, e.g. a holiday. Leave '' to hide.
+       Prices come from assets/menu.js.
+       ═══════════════════════════════════════════════════════════ -->
+  <script>
+    var THIS_WEEK = {
+      firstOpen: '2027-01-03',
+      ROUNDS: [
+        ['2027-01-06', '2027-01-10'],
+        ['2027-01-13', '2027-01-17'],
+        ['2027-01-20', '2027-01-24'],
+        ['2027-01-27', '2027-01-31'],
+        ['2027-02-03', '2027-02-07'],
+        ['2027-02-10', '2027-02-14'],
+        ['2027-02-17', '2027-02-21'],
+        ['2027-02-24', '2027-02-28'],
+        ['2027-03-03', '2027-03-07'],
+        ['2027-03-10', '2027-03-14'],
+        ['2027-03-17', '2027-03-21'],
+        ['2027-03-24', '2027-03-28'],
+        ['2027-03-31', '2027-04-04'],
+        ['2027-04-07', '2027-04-11'],
+        ['2027-04-14', '2027-04-18'],
+        ['2027-04-21', '2027-04-25'],
+        ['2027-04-28', '2027-05-02'],
+        ['2027-05-05', '2027-05-09'],
+        ['2027-05-12', '2027-05-16'],
+        ['2027-05-19', '2027-05-23'],
+        ['2027-05-26', '2027-05-30'],
+        ['2027-06-02', '2027-06-06'],
+        ['2027-06-09', '2027-06-13'],
+        ['2027-06-16', '2027-06-20'],
+        ['2027-06-23', '2027-06-27'],
+        ['2027-06-30', '2027-07-04'],
+        ['2027-07-07', '2027-07-11'],
+        ['2027-07-14', '2027-07-18'],
+        ['2027-07-21', '2027-07-25'],
+        ['2027-07-28', '2027-08-01'],
+        ['2027-08-04', '2027-08-08'],
+        ['2027-08-11', '2027-08-15'],
+        ['2027-08-18', '2027-08-22'],
+        ['2027-08-25', '2027-08-29'],
+        ['2027-09-01', '2027-09-05'],
+        ['2027-09-08', '2027-09-12'],
+        ['2027-09-15', '2027-09-19'],
+        ['2027-09-22', '2027-09-26'],
+        ['2027-09-29', '2027-10-03'],
+        ['2027-10-06', '2027-10-10'],
+        ['2027-10-13', '2027-10-17'],
+        ['2027-10-20', '2027-10-24'],
+        ['2027-10-27', '2027-10-31'],
+        ['2027-11-03', '2027-11-07'],
+        ['2027-11-10', '2027-11-14'],
+        ['2027-11-17', '2027-11-21'],
+        ['2027-11-24', '2027-11-28'],
+        ['2027-12-01', '2027-12-05'],
+        ['2027-12-08', '2027-12-12'],
+        ['2027-12-15', '2027-12-19'],
+        ['2027-12-22', '2027-12-26'],
+        ['2027-12-29', '2028-01-02'],
+      ],
+      loaves: ['original', 'wholegrain', 'sesame', 'walnut-cranberry', 'cheddar-jalapeno'],
+      names: { wholegrain: { en: 'Multigrain', th: 'มัลติเกรน' } },
+      soldOut: [],
+      note: { en: '', th: '' }
+    };
+  </script>
+
+  <script src="assets/menu.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/prices.js"></script>
+  <script>
+  {
+    const W = THIS_WEEK;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const both = o => '<span lang="en">' + esc(o.en) + '</span><span lang="th">' + esc(o.th) + '</span>';
+
+    if (W.note && (W.note.en || W.note.th)) { $('notice').innerHTML = both(W.note); $('notice').hidden = false; }
+
+    // ---- dates, always in Thailand time ----
+    const BKK = 7 * 3600e3;
+    const at = (iso, h) => { const p = iso.split('-'); return new Date(Date.UTC(+p[0], p[1] - 1, +p[2], h || 0) - BKK); };
+    const todayIso = new Date(Date.now() + BKK).toISOString().slice(0, 10);   // Thailand date
+    const rounds = W.ROUNDS.map(r => ({ close: r[0], deliver: r[1] })).sort((a, b) => a.close < b.close ? -1 : 1);
+    const now = new Date();
+    const current = rounds.find(r => now < at(r.close, 20)) || null;
+    const loc = l => l === 'th' ? 'th-TH' : 'en-GB';
+    const fmtDay = (iso, l) => new Intl.DateTimeFormat(loc(l), { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso + 'T00:00:00Z'));
+
+    const closeDays = {}, deliverDays = {};
+    rounds.forEach(r => { closeDays[r.close] = r; deliverDays[r.deliver] = r; });
+
+    // ---- calendar ----
+    const first = new Date(todayIso.slice(0, 7) + '-01T00:00:00Z');
+    const lastIso = rounds.length ? rounds[rounds.length - 1].deliver : todayIso;
+    const last = new Date(lastIso.slice(0, 7) + '-01T00:00:00Z');
+    let view = new Date(first);
+
+    function paintNow(l) {
+      $('now-close').textContent = current ? fmtDay(current.close, l) : '–';
+      $('now-deliver').textContent = current ? fmtDay(current.deliver, l) : '–';
+      const open = $('now-open');
+      if (current && todayIso < W.firstOpen) {
+        open.innerHTML = l === 'th' ? 'รอบแรกเปิดรับออเดอร์ ' + esc(fmtDay(W.firstOpen, l)) : 'First round: orders open ' + esc(fmtDay(W.firstOpen, l)) + '.';
+        open.hidden = false;
+      } else if (!current) {
+        open.textContent = l === 'th' ? 'ยังไม่มีรอบถัดไป ติดตามทาง Instagram' : 'No round is set yet. Watch Instagram for the next one.';
+        open.hidden = false;
+      } else open.hidden = true;
+    }
+
+    function paintCal(l) {
+      const y = view.getUTCFullYear(), m = view.getUTCMonth();
+      $('cal-title').textContent = new Intl.DateTimeFormat(loc(l), { timeZone: 'UTC', month: 'long', year: 'numeric' }).format(view);
+      const dows = l === 'th' ? ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'] : ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];   // weeks start on Monday
+      const startDow = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;   // Monday = 0
+      const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      let html = dows.map(d => '<span class="cal-dow">' + d + '</span>').join('');
+      for (let i = 0; i < startDow; i++) html += '<span class="cal-day out"></span>';
+      for (let d = 1; d <= days; d++) {
+        const iso = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        const cls = ['cal-day'];
+        let label = '';
+        if (iso < todayIso) cls.push('past');
+        if (iso === todayIso) cls.push('today');
+        if (closeDays[iso]) { cls.push('close'); label = l === 'th' ? 'ปิดรับ 20:00 น.' : 'Orders close 20:00'; }
+        if (deliverDays[iso]) { cls.push('deliver'); label = l === 'th' ? 'วันส่งขนมปัง' : 'Bread day'; }
+        if (current && (iso === current.close || iso === current.deliver)) cls.push('this-round');
+        html += '<span class="' + cls.join(' ') + '"' + (label ? ' title="' + label + '" aria-label="' + d + ' ' + label + '"' : '') + '>' + d + '</span>';
+      }
+      $('cal-grid').innerHTML = html;
+      $('cal-prev').disabled = view <= first;
+      $('cal-next').disabled = view >= last;
+    }
+
+    function move(n) {
+      const v = new Date(Date.UTC(view.getUTCFullYear(), view.getUTCMonth() + n, 1));
+      if (v < first || v > last) return;
+      view = v; paintCal(SITE.lang());
+    }
+    $('cal-prev').addEventListener('click', () => move(-1));
+    $('cal-next').addEventListener('click', () => move(1));
+    $('cal-today').addEventListener('click', () => { view = new Date(first); paintCal(SITE.lang()); });
+
+    // "Order on LINE" opens a chat with @glotonito with a short form already typed
+    const FORM = {
+      en: 'Hi Glotonito, I’d like to order:\nBread and size (full/half):\nSliced or whole:\nHow many:\nPickup or delivery:\nName and phone:',
+      th: 'สวัสดี Glotonito ขอสั่งขนมปัง\nขนมปังและขนาด (เต็มก้อน/ครึ่งก้อน):\nหั่นหรือไม่หั่น:\nจำนวน:\nรับเองหรือจัดส่ง:\nชื่อและเบอร์โทร:'
+    };
+    function paintLine(l) {
+      if (!CONFIG.lineId) return;
+      const url = 'https://line.me/R/oaMessage/' + encodeURIComponent(CONFIG.lineId) + '/?text=' + encodeURIComponent(FORM[l]);
+      document.querySelectorAll('[data-order-line]').forEach(a => { a.href = url; });
+    }
+
+    function paint(l) { paintNow(l); paintCal(l); paintLine(l); }
+    paint(SITE.lang());
+    SITE.onLang(paint);
+  }
+  </script>
+</body>
+</html>

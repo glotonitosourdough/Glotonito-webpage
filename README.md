@@ -1,16 +1,22 @@
 # Glotonito Sourdough website
 
-One static page in English and Thai, served by GitHub Pages. There's no build step: edit a file, push to `main`, and the site updates.
+A small site in English and Thai, served by GitHub Pages. There's no build step: edit a file, push to `main`, and the site updates.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | All page text, in both languages |
+| `index.html` | Home page: hero, How it works (`#how`), menu price table (`#prices`), Bread care (`#care`), Allergies and FAQ (`#faq`), Contact (`#contact`). Old links `/#menu` jump to the menu page |
+| `menu.html` | Price table, menu tabs (Sourdough, Other bread, Drinks) and the order builder |
+| `this-week.html` | Pre-order dates: this round, year calendar (Monday first), rules, price table. **Edit the `THIS_WEEK` block near the bottom** to move or skip a week |
+| `bread-care.html` | Bread care. Not in the top menu: it's the page the LINE rich menu links to |
 | `assets/menu.js` | **The menu**: loaves, prices, allergens, photos |
 | `assets/site.js` | **Settings** (LINE ID, round dates, pickup, PromptPay) and the language toggle |
-| `assets/order.js` | The order builder: basket, total and the "Send order on LINE" message |
+| `assets/order.js` | The order builder (menu page only) |
+| `assets/prices.js` | Draws the price table from `assets/menu.js` |
 | `assets/styles.css` | Look and colours (Jamonito office palette) |
-| `assets/loaf-line.png` | Mai's one-line loaf drawing, in cream, under the top photo |
+| `assets/loaf-line.png` | Mai's one-line loaf drawing |
 | `assets/photos/` | Real loaf photos, square, about 900 px |
+
+The top menu (Home, Menu, Pre-order dates) is the same on every page. To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, and add it to the header menu on every page and to `sitemap.xml`.
 
 ## Change the menu
 
@@ -30,9 +36,9 @@ Open `assets/menu.js`. Each loaf is one block:
 - A loaf with no photo shows a simple drawn loaf until you add one. Use real photos only.
 - Allergen words live in `WORDS` at the bottom of the same file.
 
-## Menu tabs: Sourdough, Focaccia, Bagel
+## Menu tabs: Sourdough, Other bread, Drinks
 
-The menu has three tabs. **Sourdough** holds the order builder (loaves from `assets/menu.js`). **Focaccia** (`id="panel-focaccia"`) and **Bagel** (`id="panel-bagel"`) are "contact to order" for now: their buttons go to LINE (once `lineId` is set) or Instagram. Edit their text in `index.html`. Links ending in `#focaccia` or `#bagel` open that tab. To let customers pick focaccia or bagel flavours later, they can get their own list in the order builder.
+The menu page has three tabs. **Sourdough** holds the order builder (loaves from `assets/menu.js`). **Other bread** (`id="panel-other"`) shows Focaccia and Bagels, and **Drinks** (`id="panel-drinks"`) shows Cold brew; both say "Coming soon" for now. Edit their text in `menu.html`. Links ending in `#other` or `#drinks` open that tab (old `#focaccia` and `#bagel` links open Other bread).
 
 ## Fill in the settings
 
@@ -55,7 +61,7 @@ The header uses a text wordmark. To use the hand-drawn logo, put it at `assets/l
 
 ## Editing text
 
-Every piece of text appears twice in `index.html`, side by side. Change both:
+Every piece of text appears twice in each page, side by side. Change both:
 
 ```html
 <span lang="en">Sunday</span><span lang="th">วันอาทิตย์</span>
@@ -70,7 +76,7 @@ Visitors see Thai if their browser is Thai, otherwise English, and their choice 
 ## Google and search
 
 - The site lives at https://glotonitosourdough.github.io/Glotonito-webpage/ (GitHub Pages, from the `main` branch).
-- `index.html` holds a copy of the menu inside `#menu-list` so Google and other search tools can read the loaf names and prices without running JavaScript. In a browser, `assets/order.js` redraws it from `assets/menu.js`. After you change the menu, update that copy too (or ask Claude to).
+- `menu.html` holds a copy of the menu inside `#menu-list` so Google and other search tools can read the loaf names and prices without running JavaScript. In a browser, `assets/order.js` redraws it from `assets/menu.js`. After you change the menu, update that copy too (or ask Claude to).
 - `sitemap.xml` lists the page. Submit it once in Google Search Console (URL-prefix property for the address above).
 - The page head has the bakery's details for Google (the `application/ld+json` block).
 - If you move to your own domain, change the address in four places: the `canonical` and `og:url`/`og:image` lines and the `ld+json` block in `index.html`, and `sitemap.xml`. Also update the website on the Google Business Profile.

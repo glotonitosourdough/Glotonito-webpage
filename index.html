@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-title-en="Glotonito Sourdough · Born in Oxford, baked in Thailand" data-title-th="Glotonito Sourdough · เกิดที่ออกซ์ฟอร์ด อบที่ไทย" data-desc-en="Small-batch sourdough baked once a week in Bangkok, by pre-order. Orders close Wednesday 20:00, bread arrives Sunday." data-desc-th="ซาวร์โดว์โฮมเมด อบสัปดาห์ละรอบในกรุงเทพฯ รับพรีออเดอร์ ปิดรับวันพุธ 20:00 น. ส่งวันอาทิตย์">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -48,29 +48,34 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <!-- Old one-page links (…/#menu) open the menu page -->
+  <script>
+    (function () {
+      var go = { '#menu': 'menu.html', '#sourdough': 'menu.html#sourdough', '#focaccia': 'menu.html#focaccia', '#bagel': 'menu.html#bagel',
+                 '#basket': 'menu.html#basket', '#other': 'menu.html#other', '#drinks': 'menu.html#drinks' }[location.hash];
+      if (go) location.replace(go.replace(/(#.*)?$/, location.search + '$1'));
+    })();
+  </script>
 </head>
-<body>
+<body class="plain">
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปยังเนื้อหา</span></a>
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="brand" href="#top" aria-label="Glotonito Sourdough">
+      <a class="brand" href="./" aria-label="Glotonito Sourdough home">
         <span class="brand-name">GLOTONITO</span>
         <span class="brand-sub">SOURDOUGH · EST. 2026</span>
       </a>
-      <nav class="site-nav" aria-label="Sections">
-        <a href="#how"><span lang="en">How it works</span><span lang="th">วิธีสั่ง</span></a>
-        <a href="#menu"><span lang="en">Menu</span><span lang="th">เมนู</span></a>
-        <a href="#care"><span lang="en">Bread care</span><span lang="th">วิธีเก็บ</span></a>
-        <a href="#faq"><span lang="en">FAQ</span><span lang="th">คำถาม</span></a>
-        <a href="#contact"><span lang="en">Contact</span><span lang="th">ติดต่อ</span></a>
+      <nav class="site-nav" aria-label="Pages">
+        <a href="./" aria-current="page"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+        <a href="menu.html"><span lang="en">Menu</span><span lang="th">เมนู</span></a>
+        <a href="this-week.html"><span lang="en">Pre-order dates</span><span lang="th">รอบสั่ง</span></a>
       </nav>
       <div class="header-actions">
         <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
           <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
           <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
         </div>
-        <a class="btn btn-small" href="#menu"><span lang="en">Order</span><span lang="th">สั่งเลย</span></a>
       </div>
     </div>
   </header>
@@ -92,7 +97,7 @@
             <span lang="en" data-round></span><span lang="th" data-round></span>
           </p>
           <div class="hero-actions">
-            <a class="btn btn-light" href="#menu"><span lang="en">Build your order</span><span lang="th">เลือกขนมปัง</span></a>
+            <a class="btn btn-light" href="menu.html"><span lang="en">Build your order</span><span lang="th">เลือกขนมปัง</span></a>
             <a class="btn-link" href="#how"><span lang="en">How it works</span><span lang="th">สั่งยังไง</span></a>
           </div>
         </div>
@@ -102,6 +107,7 @@
         </figure>
       </div>
     </section>
+
 
     <!-- ───────── How it works (one-glance diagram) ───────── -->
     <section class="section how" id="how">
@@ -132,133 +138,41 @@
       </div>
     </section>
 
-    <!-- ───────── Menu + order builder ───────── -->
-    <section class="section" id="menu">
+
+    <!-- ───────── Menu and prices ───────── -->
+    <section class="section" id="prices">
       <div class="wrap">
         <div class="section-head">
           <h2><span lang="en">Our menu</span><span lang="th">เมนูของเรา</span></h2>
         </div>
-
-        <div class="menu-tabs" role="tablist" aria-label="Menu">
-          <button type="button" role="tab" id="tab-sourdough" aria-controls="panel-sourdough" aria-selected="true"><span lang="en">Sourdough</span><span lang="th">ซาวร์โดว์</span></button>
-          <button type="button" role="tab" id="tab-focaccia" aria-controls="panel-focaccia" aria-selected="false" tabindex="-1"><span lang="en">Focaccia</span><span lang="th">โฟคาชชา</span></button>
-          <button type="button" role="tab" id="tab-bagel" aria-controls="panel-bagel" aria-selected="false" tabindex="-1"><span lang="en">Bagel</span><span lang="th">เบเกิล</span></button>
+        <!-- Loaves and prices at a glance. assets/prices.js redraws it from assets/menu.js -->
+        <div class="price-box">
+          <table class="prices">
+            <thead><tr><th><span lang="en">Item</span><span lang="th">รายการ</span></th><th class="p"><span lang="en">Full</span><span lang="th">เต็มก้อน</span></th><th class="p"><span lang="en">Half</span><span lang="th">ครึ่งก้อน</span></th></tr></thead>
+            <tbody data-price-rows>
+              <tr class="group"><td colspan="3">Sourdough · ซาวร์โดว์</td></tr>
+              <tr><td>Original · ออริจินัล</td><td class="p">฿290</td><td class="p">฿175</td></tr>
+              <tr><td>Multigrain · มัลติเกรน</td><td class="p">฿310</td><td class="p">฿185</td></tr>
+              <tr><td>Sesame · งา</td><td class="p">฿310</td><td class="p">฿185</td></tr>
+              <tr><td>Walnut cranberry · วอลนัทแครนเบอร์รี่</td><td class="p">฿365</td><td class="p">฿230</td></tr>
+              <tr><td>Cheddar jalapeño · เชดดาร์ฮาลาปิโน่</td><td class="p">฿365</td><td class="p">฿230</td></tr>
+              <tr class="group"><td colspan="3">Other bread · ขนมปังอื่น ๆ (coming soon · เร็ว ๆ นี้)</td></tr>
+              <tr><td>Focaccia · โฟคาเชีย</td><td class="soon" colspan="2">Coming soon</td></tr>
+              <tr><td>Bagels · เบเกิล</td><td class="soon" colspan="2">Coming soon</td></tr>
+              <tr class="group"><td colspan="3">Drinks · เครื่องดื่ม (coming soon · เร็ว ๆ นี้)</td></tr>
+              <tr><td>Cold brew · โคลด์บรูว์</td><td class="soon" colspan="2">Coming soon</td></tr>
+            </tbody>
+          </table>
+          <ul class="price-notes">
+            <li><span lang="en">Prices don’t include delivery. We deliver by Grab or LINE MAN, or pick up free on Sunday morning at SRT Thung Song Hong station.</span><span lang="th">ราคายังไม่รวมค่าจัดส่ง จัดส่งผ่าน Grab หรือ LINE MAN หรือรับฟรีเช้าวันอาทิตย์ที่สถานีรถไฟทุ่งสองห้อง</span></li>
+            <li><span lang="en">Order more than 10 loaves: free delivery in Bangkok.</span><span lang="th">สั่งมากกว่า 10 ก้อน ส่งฟรีในกรุงเทพฯ</span></li>
+            <li><span lang="en">Sliced or whole, your choice. All loaves contain wheat (gluten).</span><span lang="th">เลือกหั่นหรือไม่หั่นได้ ทุกก้อนมีข้าวสาลี (กลูเตน)</span></li>
+          </ul>
         </div>
 
-        <div class="menu-panel" role="tabpanel" id="panel-sourdough" aria-labelledby="tab-sourdough">
-        <p class="panel-intro">
-          <span lang="en">Choose a size and how you’d like it, then add it to your order. Every loaf comes full or half.</span>
-          <span lang="th">เลือกขนาดและแบบหั่นหรือไม่หั่น แล้วกดเพิ่มลงออเดอร์ ทุกแบบมีทั้งเต็มก้อนและครึ่งก้อน</span>
-        </p>
-
-        <div class="order-grid">
-          <!-- Copy of the menu for search engines; menu.js redraws it from assets/menu.js when the page opens -->
-          <div id="menu-list" class="menu-list"><article class="loaf" data-id="original"><img class="loaf-pic" src="assets/photos/original-loaf.jpg" alt="" loading="lazy"><div class="loaf-text"><h3><span lang="en">Original</span><span lang="th">ออริจินัล</span></h3><p><span lang="en">Flour, water, salt and time. Crisp crust, open crumb.</span><span lang="th">แป้ง น้ำ เกลือ และเวลา เปลือกกรอบ เนื้อโปร่ง</span></p><p class="contains"><span lang="en">Contains wheat (gluten)</span><span lang="th">มีข้าวสาลี (กลูเตน)</span></p></div><div class="loaf-controls"><div class="seg" role="group" aria-label="Size / ขนาด"><button type="button" data-size="full" aria-pressed="true"><span lang="en">Full loaf</span><span lang="th">เต็มก้อน</span> <b>฿290</b></button><button type="button" data-size="half" aria-pressed="false"><span lang="en">Half loaf</span><span lang="th">ครึ่งก้อน</span> <b>฿175</b></button></div><div class="seg" role="group" aria-label="Slicing / การหั่น"><button type="button" data-slice="sliced" aria-pressed="true"><span lang="en">Sliced</span><span lang="th">หั่น</span></button><button type="button" data-slice="whole" aria-pressed="false"><span lang="en">Whole</span><span lang="th">ไม่หั่น</span></button></div><div class="stepper"><button type="button" data-step="-1" aria-label="One less / ลดลง">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more / เพิ่ม">+</button></div><p class="in-order"></p></div></article><article class="loaf" data-id="wholegrain"><img class="loaf-pic" src="assets/photos/wholegrain.jpg" alt="" loading="lazy"><div class="loaf-text"><h3><span lang="en">Whole grain</span><span lang="th">โฮลเกรน</span></h3><p><span lang="en">Nutty and hearty, made with whole grains.</span><span lang="th">หอมธัญพืช เนื้อแน่นกำลังดี</span></p><p class="contains"><span lang="en">Contains wheat (gluten), sesame</span><span lang="th">มีข้าวสาลี (กลูเตน) งา</span></p></div><div class="loaf-controls"><div class="seg" role="group" aria-label="Size / ขนาด"><button type="button" data-size="full" aria-pressed="true"><span lang="en">Full loaf</span><span lang="th">เต็มก้อน</span> <b>฿310</b></button><button type="button" data-size="half" aria-pressed="false"><span lang="en">Half loaf</span><span lang="th">ครึ่งก้อน</span> <b>฿185</b></button></div><div class="seg" role="group" aria-label="Slicing / การหั่น"><button type="button" data-slice="sliced" aria-pressed="true"><span lang="en">Sliced</span><span lang="th">หั่น</span></button><button type="button" data-slice="whole" aria-pressed="false"><span lang="en">Whole</span><span lang="th">ไม่หั่น</span></button></div><div class="stepper"><button type="button" data-step="-1" aria-label="One less / ลดลง">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more / เพิ่ม">+</button></div><p class="in-order"></p></div></article><article class="loaf" data-id="sesame"><div class="loaf-pic loaf-pic-empty"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 40c0-13 10-22 22-22s22 9 22 22v4H10z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path><path d="M24 30c4-4 12-4 16 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path></svg></div><div class="loaf-text"><h3><span lang="en">Sesame</span><span lang="th">งา</span></h3><p><span lang="en">Sesame seeds folded all through the dough.</span><span lang="th">ผสมเมล็ดงาทั่วทั้งเนื้อขนมปัง หอมมัน</span></p><p class="contains"><span lang="en">Contains wheat (gluten), sesame</span><span lang="th">มีข้าวสาลี (กลูเตน) งา</span></p></div><div class="loaf-controls"><div class="seg" role="group" aria-label="Size / ขนาด"><button type="button" data-size="full" aria-pressed="true"><span lang="en">Full loaf</span><span lang="th">เต็มก้อน</span> <b>฿310</b></button><button type="button" data-size="half" aria-pressed="false"><span lang="en">Half loaf</span><span lang="th">ครึ่งก้อน</span> <b>฿185</b></button></div><div class="seg" role="group" aria-label="Slicing / การหั่น"><button type="button" data-slice="sliced" aria-pressed="true"><span lang="en">Sliced</span><span lang="th">หั่น</span></button><button type="button" data-slice="whole" aria-pressed="false"><span lang="en">Whole</span><span lang="th">ไม่หั่น</span></button></div><div class="stepper"><button type="button" data-step="-1" aria-label="One less / ลดลง">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more / เพิ่ม">+</button></div><p class="in-order"></p></div></article><article class="loaf" data-id="walnut-cranberry"><img class="loaf-pic" src="assets/photos/walnut-cranberry.jpg" alt="" loading="lazy"><div class="loaf-text"><h3><span lang="en">Walnut cranberry</span><span lang="th">วอลนัทแครนเบอร์รี่</span></h3><p><span lang="en">Real walnuts and cranberries, a little sweet.</span><span lang="th">วอลนัทและแครนเบอร์รี่แท้ หวานนิด ๆ</span></p><p class="contains"><span lang="en">Contains wheat (gluten), walnuts</span><span lang="th">มีข้าวสาลี (กลูเตน) วอลนัท</span></p></div><div class="loaf-controls"><div class="seg" role="group" aria-label="Size / ขนาด"><button type="button" data-size="full" aria-pressed="true"><span lang="en">Full loaf</span><span lang="th">เต็มก้อน</span> <b>฿365</b></button><button type="button" data-size="half" aria-pressed="false"><span lang="en">Half loaf</span><span lang="th">ครึ่งก้อน</span> <b>฿230</b></button></div><div class="seg" role="group" aria-label="Slicing / การหั่น"><button type="button" data-slice="sliced" aria-pressed="true"><span lang="en">Sliced</span><span lang="th">หั่น</span></button><button type="button" data-slice="whole" aria-pressed="false"><span lang="en">Whole</span><span lang="th">ไม่หั่น</span></button></div><div class="stepper"><button type="button" data-step="-1" aria-label="One less / ลดลง">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more / เพิ่ม">+</button></div><p class="in-order"></p></div></article><article class="loaf" data-id="cheddar-jalapeno"><img class="loaf-pic" src="assets/photos/cheddar-jalapeno.jpg" alt="" loading="lazy"><div class="loaf-text"><h3><span lang="en">Cheddar jalapeño</span><span lang="th">เชดดาร์ฮาลาปิโน่</span></h3><p><span lang="en">Cheddar and pickled jalapeño, with a gentle kick.</span><span lang="th">ชีสเชดดาร์กับพริกฮาลาปิโน่ดอง เผ็ดนิด ๆ</span></p><p class="contains"><span lang="en">Contains wheat (gluten), milk (cheese)</span><span lang="th">มีข้าวสาลี (กลูเตน) นม (ชีส)</span></p></div><div class="loaf-controls"><div class="seg" role="group" aria-label="Size / ขนาด"><button type="button" data-size="full" aria-pressed="true"><span lang="en">Full loaf</span><span lang="th">เต็มก้อน</span> <b>฿365</b></button><button type="button" data-size="half" aria-pressed="false"><span lang="en">Half loaf</span><span lang="th">ครึ่งก้อน</span> <b>฿230</b></button></div><div class="seg" role="group" aria-label="Slicing / การหั่น"><button type="button" data-slice="sliced" aria-pressed="true"><span lang="en">Sliced</span><span lang="th">หั่น</span></button><button type="button" data-slice="whole" aria-pressed="false"><span lang="en">Whole</span><span lang="th">ไม่หั่น</span></button></div><div class="stepper"><button type="button" data-step="-1" aria-label="One less / ลดลง">−</button><output aria-live="polite">0</output><button type="button" data-step="1" aria-label="One more / เพิ่ม">+</button></div><p class="in-order"></p></div></article></div>
-
-          <aside id="basket" class="basket" aria-labelledby="basket-title">
-            <h3 id="basket-title"><span lang="en">Your order</span><span lang="th">ออเดอร์ของคุณ</span></h3>
-
-            <p class="empty">
-              <span lang="en">Nothing here yet. Tap + on a loaf to add it.</span>
-              <span lang="th">ยังไม่มีขนมปังในออเดอร์ กด + เพื่อเพิ่ม</span>
-            </p>
-
-            <div class="filled" hidden>
-              <ul class="lines"></ul>
-              <p class="total">
-                <span><span lang="en">Bread total</span><span lang="th">รวมค่าขนมปัง</span></span>
-                <strong data-total>฿0</strong>
-              </p>
-
-              <fieldset class="how">
-                <legend><span lang="en">Pickup or delivery?</span><span lang="th">รับเองหรือให้จัดส่ง</span></legend>
-                <label><input type="radio" name="how" value="pickup" checked>
-                  <span><span lang="en">Free pickup at SRT Thung Song Hong station</span><span lang="th">รับฟรีที่สถานีรถไฟทุ่งสองห้อง</span></span></label>
-                <label><input type="radio" name="how" value="delivery">
-                  <span><span lang="en">Delivery in Bangkok (Grab or LINE MAN, fee at cost)</span><span lang="th">จัดส่งในกรุงเทพฯ (Grab หรือ LINE MAN ค่าส่งตามจริง)</span></span></label>
-              </fieldset>
-
-              <div class="field" id="address-row" hidden>
-                <label for="o-address"><span lang="en">Delivery address</span><span lang="th">ที่อยู่จัดส่ง</span></label>
-                <textarea id="o-address" rows="2" autocomplete="street-address"></textarea>
-              </div>
-              <div class="field">
-                <label for="o-name"><span lang="en">Your name</span><span lang="th">ชื่อของคุณ</span> <small><span lang="en">optional</span><span lang="th">ไม่บังคับ</span></small></label>
-                <input id="o-name" type="text" autocomplete="name">
-              </div>
-              <div class="field">
-                <label for="o-note"><span lang="en">Anything else?</span><span lang="th">ข้อความเพิ่มเติม</span> <small><span lang="en">optional</span><span lang="th">ไม่บังคับ</span></small></label>
-                <input id="o-note" type="text">
-              </div>
-
-              <div class="send">
-                <a id="send-line" class="btn btn-line" data-if="lineId" hidden target="_blank" rel="noopener">
-                  <span lang="en">Send order on LINE</span><span lang="th">ส่งออเดอร์ทาง LINE</span>
-                </a>
-                <button type="button" class="btn" data-copy data-unless="lineId">
-                  <span lang="en">Copy my order</span><span lang="th">คัดลอกออเดอร์</span>
-                </button>
-                <p class="send-alt" data-unless="lineId">
-                  <span lang="en">Then paste it to us on <a data-href="instagramDm" target="_blank" rel="noopener">Instagram</a>, or <a data-email href="#">send it by email</a>. LINE ordering opens soon.</span>
-                  <span lang="th">แล้ววางส่งให้เราทาง <a data-href="instagramDm" target="_blank" rel="noopener">Instagram</a> หรือ <a data-email href="#">ส่งทางอีเมล</a> สั่งผ่าน LINE ได้เร็ว ๆ นี้</span>
-                </p>
-                <p class="send-alt" data-if="lineId" hidden>
-                  <button type="button" class="btn-link" data-copy><span lang="en">Copy the message instead</span><span lang="th">คัดลอกข้อความแทน</span></button>
-                </p>
-                <p class="status" id="o-status" role="status" aria-live="polite"></p>
-              </div>
-
-              <details>
-                <summary><span lang="en">See the message</span><span lang="th">ดูข้อความที่จะส่ง</span></summary>
-                <pre id="o-msg"></pre>
-              </details>
-
-              <p class="small-print">
-                <span lang="en">Sending the message doesn’t charge you. We reply with the total, delivery fee and PromptPay details.</span>
-                <span lang="th">การส่งข้อความยังไม่ใช่การชำระเงิน เราจะตอบกลับพร้อมยอดรวม ค่าส่ง และรายละเอียดพร้อมเพย์</span>
-              </p>
-            </div>
-          </aside>
-        </div>
-        </div>
-
-        <div class="menu-panel" role="tabpanel" id="panel-focaccia" aria-labelledby="tab-focaccia" hidden>
-          <div class="soon-grid">
-            <div>
-              <p class="eyebrow"><span lang="en">Contact to order</span><span lang="th">ทักมาสั่งได้เลย</span></p>
-              <h3><span lang="en">Fancy focaccia</span><span lang="th">โฟคาชชา</span></h3>
-              <p>
-                <span lang="en">Soft, airy trays topped with roasted cherry tomatoes, olives, rosemary and pesto. It isn’t in the weekly order builder yet, so send us a message to order a tray. Pesto can contain nuts and cheese, so ask us about allergens.</span>
-                <span lang="th">โฟคาชชาเนื้อนุ่มฟู โรยหน้ามะเขือเทศเชอร์รี่อบ มะกอก โรสแมรี่ และเพสโต้ ยังไม่อยู่ในรอบสั่งประจำสัปดาห์ ทักมาสั่งได้เลยค่ะ เพสโต้อาจมีถั่วและชีส สอบถามเรื่องสารก่อภูมิแพ้ได้ค่ะ</span>
-              </p>
-              <div class="soon-actions">
-                <a class="btn btn-line" data-if="lineId" hidden data-href="lineUrl" target="_blank" rel="noopener"><span lang="en">Message us on LINE</span><span lang="th">ทักทาง LINE</span></a>
-                <a class="btn" data-href="instagramDm" href="https://ig.me/m/glotonito.sourdough" target="_blank" rel="noopener"><span lang="en">Message us on Instagram</span><span lang="th">ทักทาง Instagram</span></a>
-              </div>
-            </div>
-            <img class="soon-pic" src="assets/photos/focaccia.jpg" alt="Three trays of focaccia: pesto and tomato, black olive and rosemary, cherry tomato and rosemary" width="900" height="938" loading="lazy">
-          </div>
-        </div>
-
-        <div class="menu-panel" role="tabpanel" id="panel-bagel" aria-labelledby="tab-bagel" hidden>
-          <div class="soon-card">
-            <p class="eyebrow"><span lang="en">Contact to order</span><span lang="th">ทักมาสั่งได้เลย</span></p>
-            <h3><span lang="en">Bagels</span><span lang="th">เบเกิล</span></h3>
-            <p>
-              <span lang="en">Bagels are joining the menu. You’ll be able to pick flavours here soon. For now, send us a message to order.</span>
-              <span lang="th">เบเกิลกำลังจะมาในเมนู เร็ว ๆ นี้จะเลือกรสชาติได้ที่นี่ ตอนนี้ทักมาสั่งได้เลย</span>
-            </p>
-            <div class="soon-actions">
-              <a class="btn btn-line" data-if="lineId" hidden data-href="lineUrl" target="_blank" rel="noopener"><span lang="en">Message us on LINE</span><span lang="th">ทักทาง LINE</span></a>
-              <a class="btn" data-href="instagramDm" href="https://ig.me/m/glotonito.sourdough" target="_blank" rel="noopener"><span lang="en">Message us on Instagram</span><span lang="th">ทักทาง Instagram</span></a>
-            </div>
-          </div>
-        </div>
+        <a class="btn" href="menu.html"><span lang="en">See photos and order</span><span lang="th">ดูรูปและสั่งขนมปัง</span></a>
       </div>
     </section>
-
-
-
 
     <!-- ───────── Bread care ───────── -->
     <section class="section tint" id="care">
@@ -303,6 +217,7 @@
       </div>
     </section>
 
+
     <!-- ───────── Allergy + FAQ ───────── -->
     <section class="section" id="faq">
       <div class="wrap faq-layout">
@@ -313,8 +228,8 @@
           <div class="allergy" id="allergy">
             <h3><span lang="en">Allergies</span><span lang="th">ข้อมูลผู้แพ้อาหาร</span></h3>
             <p>
-              <span lang="en">Every loaf contains <strong>wheat (gluten)</strong>. Sesame and Whole grain contain <strong>sesame</strong>. Walnut cranberry contains <strong>walnuts</strong>. Cheddar jalapeño contains <strong>milk</strong>. Everything is made in one home kitchen that also uses these.</span>
-              <span lang="th">ขนมปังทุกแบบมี<strong>ข้าวสาลี (กลูเตน)</strong> งาและโฮลเกรนมี<strong>งา</strong> วอลนัทแครนเบอร์รี่มี<strong>วอลนัท</strong> เชดดาร์ฮาลาปิโน่มี<strong>นม</strong> ทั้งหมดทำในครัวบ้านเดียวกันที่ใช้วัตถุดิบเหล่านี้</span>
+              <span lang="en">Every loaf contains <strong>wheat (gluten)</strong>. Sesame and Multigrain contain <strong>sesame</strong>. Walnut cranberry contains <strong>walnuts</strong>. Cheddar jalapeño contains <strong>milk</strong>. Everything is made in one home kitchen that also uses these.</span>
+              <span lang="th">ขนมปังทุกแบบมี<strong>ข้าวสาลี (กลูเตน)</strong> งาและมัลติเกรนมี<strong>งา</strong> วอลนัทแครนเบอร์รี่มี<strong>วอลนัท</strong> เชดดาร์ฮาลาปิโน่มี<strong>นม</strong> ทั้งหมดทำในครัวบ้านเดียวกันที่ใช้วัตถุดิบเหล่านี้</span>
             </p>
           </div>
         </div>
@@ -361,10 +276,11 @@
       </div>
     </section>
 
+
     <!-- ───────── Contact ───────── -->
     <section class="contact" id="contact">
       <div class="wrap contact-grid">
-        <img class="contact-pic" src="assets/photos/wholegrain.jpg" alt="Sliced Glotonito whole grain sourdough with a pumpkin seed crust" width="900" height="938" loading="lazy">
+        <img class="contact-pic" src="assets/photos/wholegrain.jpg" alt="Sliced Glotonito multigrain sourdough with a pumpkin seed crust" width="900" height="938" loading="lazy">
         <div>
           <h2><span lang="en">From Oxford to Bangkok</span><span lang="th">จากออกซ์ฟอร์ด ถึงกรุงเทพฯ</span></h2>
           <p class="contact-story">
@@ -409,14 +325,8 @@
     </div>
   </footer>
 
-  <!-- Phone-only bar that follows the customer down the page once they add a loaf -->
-  <a id="basket-bar" class="basket-bar" href="#basket">
-    <span data-bar></span>
-    <span class="bar-cta"><span lang="en">Review and send</span><span lang="th">ดูและส่งออเดอร์</span></span>
-  </a>
-
   <script src="assets/menu.js"></script>
   <script src="assets/site.js"></script>
-  <script src="assets/order.js"></script>
+  <script src="assets/prices.js"></script>
 </body>
 </html>

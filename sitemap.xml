@@ -4,4 +4,16 @@
     <loc>https://glotonitosourdough.github.io/Glotonito-webpage/</loc>
     <changefreq>weekly</changefreq>
   </url>
+  <url>
+    <loc>https://glotonitosourdough.github.io/Glotonito-webpage/menu.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://glotonitosourdough.github.io/Glotonito-webpage/this-week.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://glotonitosourdough.github.io/Glotonito-webpage/bread-care.html</loc>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>
