@@ -129,8 +129,29 @@ var SITE = (function () {
     each('[data-set-lang]', function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === l));
     });
-    if (remember) { try { sessionStorage.setItem('glotonito-lang', l); } catch (e) {}   // this visit only: every new visit opens in Thai }
+    // this visit only: every new visit opens in Thai
+    if (remember) { try { sessionStorage.setItem('glotonito-lang', l); } catch (e) {} }
+    carryLang(l);
     listeners.forEach(function (fn) { fn(l); });
+  }
+
+  /* Thai is the default. When a visitor picks English, ?lang=en rides along on this page's
+     address and on every link to our own pages, so English stays on page to page even where
+     the browser blocks storage. Thai needs nothing, so it takes the tag off. */
+  function withLang(href, l) {
+    var hash = '', i = href.indexOf('#');
+    if (i >= 0) { hash = href.slice(i); href = href.slice(0, i); }
+    href = href.replace(/([?&])lang=(en|th)(&|$)/, function (m, a, b, c) { return c ? a : ''; }).replace(/[?&]$/, '');
+    if (l === 'en') href += (href.indexOf('?') < 0 ? '?' : '&') + 'lang=en';
+    return href + hash;
+  }
+  function carryLang(l) {
+    each('a[href]', function (a) {
+      var h = a.getAttribute('href');
+      if (!h || /^(#|[a-z][a-z0-9+.-]*:)/i.test(h)) return;   // same-page anchors and other sites stay as they are
+      a.setAttribute('href', withLang(h, l));
+    });
+    try { history.replaceState(history.state, '', withLang(location.pathname + location.search, l) + location.hash); } catch (e) {}
   }
 
   each('[data-set-lang]', function (btn) {
