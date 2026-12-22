@@ -1,0 +1,86 @@
+/* ─────────────────────────────────────────────────────────────
+   Glotonito Sourdough — simple pages (link page, menu, info)
+   Loaded after styles.css. Same brand colours, one narrow column.
+   ───────────────────────────────────────────────────────────── */
+.simple { background: var(--cream); }
+.col { width: min(560px, 100% - 36px); margin-inline: auto; }
+
+/* Thin top bar: back to the link page + language */
+.topbar { padding: 14px 0 0; }
+.topbar .col { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.topbar .back { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 500; }
+.topbar .back img { width: 40px; height: 40px; border-radius: 50%; }
+.topbar .spacer { flex: 1; }
+.topbar .lang-toggle { flex: 0 0 auto; width: auto; margin: 0; }
+
+/* ───────── Link page ───────── */
+.lp-head { text-align: center; padding: 14px 0 6px; }
+.lp-logo { width: 148px; height: 148px; margin: 4px auto 18px; border-radius: 50%; box-shadow: 0 3px 10px rgba(0, 33, 71, .14); }
+.lp-name { font-family: var(--serif); color: var(--navy); font-size: 34px; font-weight: 700; margin: 0 0 6px; line-height: 1.15; }
+.lp-tag { color: var(--muted); margin: 0; font-size: 17px; }
+.lp-promise { display: inline-block; margin: 12px 0 0; padding: 5px 14px; border-radius: 999px; background: var(--patch); color: var(--crust); font-size: 14px; font-weight: 500; }
+
+.lp-card { margin: 22px 0 0; padding: 18px 18px 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 20px; }
+.lp-card ul { list-style: none; margin: 0; padding: 0; }
+.lp-card li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; margin-bottom: 14px; align-items: start; }
+.lp-card svg { width: 24px; height: 24px; margin-top: 2px; fill: none; stroke: var(--crust); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lp-card b { display: block; font-weight: 600; color: var(--ink); line-height: 1.4; }
+.lp-card small { display: block; color: var(--muted); font-size: 14.5px; line-height: 1.45; margin-top: 2px; }
+.lp-card .round { color: var(--sage); font-weight: 600; }
+
+.lp-icons { display: flex; justify-content: center; gap: 16px; margin: 22px 0 6px; }
+.lp-icons a { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; color: var(--navy); }
+.lp-icons a:hover { border-color: var(--navy); }
+.lp-icons svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.lp-links { display: grid; gap: 12px; margin: 18px 0 8px; }
+.lp-btn { display: block; text-align: center; text-decoration: none; padding: 15px 18px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); color: var(--ink); font-weight: 600; font-size: 18px; line-height: 1.3; transition: border-color .15s, transform .15s; }
+.lp-btn small { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); margin-top: 2px; }
+.lp-btn:hover { border-color: var(--navy); transform: translateY(-1px); }
+.lp-btn.main { background: var(--navy); border-color: var(--navy); color: var(--cream); padding: 18px; }
+.lp-btn.main small { color: #c9d3e2; }
+.lp-btn.line { border-color: var(--line-green); }
+.lp-btn .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--line-green); margin-right: 8px; vertical-align: 1px; }
+
+.simple-foot { text-align: center; color: var(--muted); font-size: 14px; padding: 26px 0 34px; }
+.simple-foot p { margin: 0; }
+
+/* ───────── Menu page: one plain table ───────── */
+.mt-head { margin: 22px 0 6px; }
+.mt-head h1 { font-family: var(--serif); font-size: clamp(40px, 11vw, 58px); line-height: 1; letter-spacing: .5px; margin: 0; text-transform: uppercase; }
+html[lang="th"] .mt-head h1 { text-transform: none; line-height: 1.25; }
+.mt-head p { color: var(--muted); margin: 8px 0 0; font-size: 15.5px; }
+
+.mt { width: 100%; border-collapse: collapse; margin: 14px 0 0; font-size: 18px; }
+.mt th { font-weight: 600; font-size: 15px; color: var(--muted); text-align: right; padding: 0 0 6px; white-space: nowrap; }
+.mt th:first-child { text-align: left; }
+.mt td { padding: 9px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.mt td.p { text-align: right; white-space: nowrap; font-weight: 600; color: var(--navy); padding-left: 12px; font-variant-numeric: tabular-nums; }
+.mt .n { font-weight: 600; color: var(--ink); }
+.mt .a { display: block; font-size: 13.5px; color: var(--muted); font-weight: 400; margin-top: 1px; }
+.mt-unit { font-size: 13.5px; color: var(--muted); margin: 8px 0 0; text-align: right; }
+
+.mt-photo { margin: 18px auto 4px; width: min(440px, 92%); }
+.mt-photo figcaption { text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+
+.mt-notes { margin: 18px 0 0; padding: 16px 18px; background: #fff; border: 1.5px solid var(--line); border-radius: 18px; list-style: none; }
+.mt-notes li { position: relative; padding-left: 18px; margin: 0 0 8px; font-size: 15.5px; line-height: 1.5; }
+.mt-notes li:last-child { margin-bottom: 0; }
+.mt-notes li::before { content: ''; position: absolute; left: 2px; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--crust); }
+
+.mt-cta { display: grid; gap: 12px; margin: 20px 0 6px; }
+.mt-soon { margin: 18px 0 0; text-align: center; color: var(--muted); font-size: 15px; }
+.mt-soon b { color: var(--ink); font-weight: 600; }
+
+.builder { margin-top: 34px; padding-top: 26px; border-top: 1.5px dashed var(--line); }
+.builder h2 { font-size: 28px; margin-bottom: 4px; }
+.builder .panel-intro { color: var(--muted); }
+/* the order builder stacks in one column on these pages */
+.simple .order-grid { display: block; }
+.simple .basket { position: static; margin-top: 20px; }
+
+/* ───────── Info page ───────── */
+.simple .section { padding-block: 34px; }
+.simple .section-head h2 { font-size: 28px; }
+.simple .faq-layout { display: block; }
+.simple .faq-list { margin-top: 18px; }

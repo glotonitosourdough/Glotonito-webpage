@@ -4,19 +4,23 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home page: hero, How it works (`#how`), menu price table (`#prices`), Bread care (`#care`), Allergies and FAQ (`#faq`), Contact (`#contact`). Old links `/#menu` jump to the menu page |
-| `menu.html` | Price table, menu tabs (Sourdough, Other bread, Drinks) and the order builder |
+| `index.html` | Home: a one-column link page (logo, ordering facts card, icon row, big buttons). Old links like `/#menu` or `/#faq` jump to the right page |
+| `menu.html` | One plain price table (Half / Full) with a real crumb photo, then the order builder further down (`#build`) |
+| `info.html` | How it works (`#how`), Allergies and FAQ (`#faq`), our story and contact (`#contact`) |
 | `this-week.html` | Pre-order dates: this round, year calendar (Monday first), rules, price table. **Edit the `THIS_WEEK` block near the bottom** to move or skip a week |
-| `bread-care.html` | Bread care. Not in the top menu: it's the page the LINE rich menu links to |
+| `bread-care.html` | Bread care. Linked from the FAQ page and the LINE rich menu |
 | `assets/menu.js` | **The menu**: loaves, prices, allergens, photos |
 | `assets/site.js` | **Settings** (LINE ID, round dates, pickup, PromptPay) and the language toggle |
 | `assets/order.js` | The order builder (menu page only) |
-| `assets/prices.js` | Draws the price table from `assets/menu.js` |
+| `assets/prices.js` | Draws the price table on the pre-order page from `assets/menu.js` |
+| `assets/menu-table.js` | Draws the plain menu table on the menu page from `assets/menu.js` |
+| `assets/simple.css` | Look of the home, menu and FAQ pages (loaded after `styles.css`) |
+| `assets/logo-round.png` | Round navy logo with the Glotonito script |
 | `assets/styles.css` | Look and colours (Jamonito office palette) |
 | `assets/loaf-line.png` | Mai's one-line loaf drawing |
 | `assets/photos/` | Real loaf photos, square, about 900 px |
 
-The top menu (Home, Menu, Pre-order dates) is the same on every page. To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, and add it to the header menu on every page and to `sitemap.xml`.
+The home, menu and FAQ pages have a thin top bar (Home and EN/ไทย). The pre-order and bread care pages keep the older top menu (Home, Menu, Pre-order dates). To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, and add it to the header menu on every page and to `sitemap.xml`.
 
 ## Change the menu
 
@@ -36,9 +40,9 @@ Open `assets/menu.js`. Each loaf is one block:
 - A loaf with no photo shows a simple drawn loaf until you add one. Use real photos only.
 - Allergen words live in `WORDS` at the bottom of the same file.
 
-## Menu tabs: Sourdough, Other bread, Drinks
+## Coming soon line
 
-The menu page has three tabs. **Sourdough** holds the order builder (loaves from `assets/menu.js`). **Other bread** (`id="panel-other"`) shows Focaccia and Bagels, and **Drinks** (`id="panel-drinks"`) shows Cold brew; both say "Coming soon" for now. Edit their text in `menu.html`. Links ending in `#other` or `#drinks` open that tab (old `#focaccia` and `#bagel` links open Other bread).
+The menu page shows one line, "Coming soon: focaccia, bagels and cold brew" (`id="other"`). Old links ending in `#other`, `#focaccia`, `#bagel` or `#drinks` land on the menu page. Edit the line in `menu.html`.
 
 ## Fill in the settings
 
