@@ -7,7 +7,8 @@
    To add a loaf: copy one block, give it a new id, fill it in.
    To take a loaf off the menu: set  onMenu: false
    price.full / price.half are in baht.
-   weight.full / weight.half: leave '' to hide, e.g. '780 g'
+   'half' in this code is the MINI loaf (customers see Mini).
+   weight.full / weight.half: dough before baking; leave '' to hide
    allergens: any of 'wheat', 'sesame', 'walnuts', 'milk'
    photo: '' or a file in assets/photos/ (real photos only)
    ───────────────────────────────────────────────────────────── */
@@ -21,7 +22,7 @@ var MENU = [
       th: 'แป้ง น้ำ เกลือ และเวลา เปลือกกรอบ เนื้อโปร่ง'
     },
     price: { full: 290, half: 175 },
-    weight: { full: '', half: '' },
+    weight: { full: '950 g', half: '475 g' },
     allergens: ['wheat'],
     photo: 'assets/photos/original-loaf.jpg'
   },
@@ -30,11 +31,11 @@ var MENU = [
     onMenu: true,
     name: { en: 'Multigrain', th: 'มัลติเกรน' },   // renamed from Whole grain, Dec 18
     blurb: {
-      en: 'Nutty and hearty, made with whole grains.',
-      th: 'หอมธัญพืช เนื้อแน่นกำลังดี'
+      en: 'Six seeds: pumpkin, sunflower, flax, perilla, black and white sesame.',
+      th: 'ธัญพืช 6 ชนิด: เมล็ดฟักทอง ทานตะวัน แฟลกซ์ งาขี้ม่อน งาดำ และงาขาว'
     },
     price: { full: 310, half: 185 },
-    weight: { full: '', half: '' },
+    weight: { full: '950 g', half: '475 g' },
     allergens: ['wheat', 'sesame'],   // black sesame shows in the crumb (photo, Dec 18)
     photo: 'assets/photos/wholegrain.jpg'
   },
@@ -43,11 +44,11 @@ var MENU = [
     onMenu: true,
     name: { en: 'Sesame', th: 'งา' },
     blurb: {
-      en: 'Sesame seeds folded all through the dough.',
-      th: 'ผสมเมล็ดงาทั่วทั้งเนื้อขนมปัง หอมมัน'
+      en: 'Sesame all through the dough and on the crust.',
+      th: 'งาทั้งในเนื้อขนมปังและบนเปลือก หอมมัน'
     },
     price: { full: 310, half: 185 },
-    weight: { full: '', half: '' },
+    weight: { full: '950 g', half: '475 g' },
     allergens: ['wheat', 'sesame'],
     photo: ''
   },
@@ -60,7 +61,7 @@ var MENU = [
       th: 'วอลนัทและแครนเบอร์รี่แท้ หวานนิด ๆ'
     },
     price: { full: 365, half: 230 },
-    weight: { full: '', half: '' },
+    weight: { full: '950 g', half: '475 g' },
     allergens: ['wheat', 'walnuts'],
     photo: 'assets/photos/walnut-cranberry.jpg'
   },
@@ -73,11 +74,15 @@ var MENU = [
       th: 'ชีสเชดดาร์กับพริกฮาลาปิโน่ดอง เผ็ดนิด ๆ'
     },
     price: { full: 365, half: 230 },
-    weight: { full: '', half: '' },
+    weight: { full: '950 g', half: '475 g' },
     allergens: ['wheat', 'milk'],
     photo: 'assets/photos/cheddar-jalapeno.jpg'
   }
 ];
+
+/* Big orders (Mai, 22 Dec 2026). 2 Mini loaves count as 1 loaf.
+   freeDelivery: loaves for free Bangkok delivery; off10: loaves for 10% off + free delivery. */
+var BIG = { freeDelivery: 5, off10: 10, percent: 10, mini: 0.5 };
 
 /* Words used for allergens, sizes and slicing, in both languages */
 var WORDS = {
@@ -87,6 +92,6 @@ var WORDS = {
     walnuts: { en: 'walnuts',        th: 'วอลนัท' },
     milk:    { en: 'milk (cheese)',  th: 'นม (ชีส)' }
   },
-  size:  { full: { en: 'Full loaf', th: 'เต็มก้อน' }, half: { en: 'Half loaf', th: 'ครึ่งก้อน' } },
+  size:  { full: { en: 'Full loaf', th: 'เต็มก้อน' }, half: { en: 'Mini loaf', th: 'มินิ' } },
   slice: { sliced: { en: 'Sliced', th: 'หั่น' },      whole: { en: 'Whole', th: 'ไม่หั่น' } }
 };

@@ -31,11 +31,13 @@ Open `assets/menu.js`. Each loaf is one block:
   name:  { en: 'Sesame', th: 'งา' },
   blurb: { en: '…', th: '…' },
   price: { full: 310, half: 185 },
-  weight:{ full: '', half: '' },        // e.g. '800 g'
+  weight:{ full: '950 g', half: '475 g' },  // dough before baking
   allergens: ['wheat', 'sesame'],
   photo: '' }                           // e.g. 'assets/photos/sesame.jpg'
 ```
 
+- `half` in the code is the **Mini** loaf; customers always see "Mini".
+- Big-order deal numbers are in `BIG` in the same file (5 loaves free delivery, 10 loaves 10% off, 2 Minis = 1). The wording is also in the FAQ, How to order and price notes.
 - Set `onMenu: false` to hide a loaf without deleting it.
 - A loaf with no photo shows a simple drawn loaf until you add one. Use real photos only.
 - Allergen words live in `WORDS` at the bottom of the same file.
