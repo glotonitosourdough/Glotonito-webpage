@@ -4,11 +4,10 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home, one page for phones: photo, this week's dates, the menu with Mini and Big prices (`assets/home-menu.js`), big-order deals, how to order, and a LINE button fixed at the bottom. Old links like `/#menu` or `/#faq` jump to the right place |
+| `index.html` | Home, one page for phones: photo, this week's dates, the menu with Mini and Big prices (`assets/home-menu.js`), big-order deals, how to order, the page buttons, then the FAQ (`#faq`), and a LINE button fixed at the bottom. Old links like `/#menu` or `/#faq` jump to the right place |
 | `menu.html` | Build your order: pick loaves, then send the order on LINE (`#build`) |
-| `info.html` | How it works (`#how`), Allergies and FAQ (`#faq`), our story and contact (`#contact`) |
 | `this-week.html` | Pre-order dates: this round, year calendar (Monday first), rules, price table. **Edit the `THIS_WEEK` block near the bottom** to move or skip a week |
-| `bread-care.html` | Bread care. Linked from the FAQ page and the LINE rich menu |
+| `bread-care.html` | Bread care. In the page buttons and the LINE rich menu |
 | `assets/menu.js` | **The menu**: loaves, prices, allergens, photos |
 | `assets/site.js` | **Settings** (LINE ID, round dates, pickup, PromptPay) and the language toggle |
 | `assets/order.js` | The order builder (menu page only) |
@@ -21,9 +20,9 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 | `assets/loaf-line.png` | Mai's one-line loaf drawing |
 | `assets/photos/` | Real loaf photos, square, about 900 px |
 
-Every page has the same frame: a thin top bar (logo and EN/ไทย), then the page, then the **page buttons** (one button per line), the footer and a green Order on LINE bar (not on the build-your-order page, which has its own basket bar). The page buttons are the same list in the same order on every page, leaving out the page you're on: Home, Build your order online, Pre-order calendar, How to order/FAQ, Bread care, Pickup point map, Instagram, Email. They sit between the `<!-- PAGE BUTTONS -->` comments; change a button on every page the same way. To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, add its button to every page and add it to `sitemap.xml`.
+Every page has the same frame: a thin top bar (logo and EN/ไทย), then the page, then the **page buttons** (one button per line), the footer and a green Order on LINE bar (not on the build-your-order page, which has its own basket bar). The page buttons are the same list in the same order on every page, leaving out the page you're on: Home, Build your order online, Pre-order calendar, Bread care, Pickup point map, Instagram, Email. They sit between the `<!-- PAGE BUTTONS -->` comments; change a button on every page the same way. To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, add its button to every page and add it to `sitemap.xml`.
 
-The site opens in Thai. Visitors who tap EN stay in English on their next visit. `?lang=en` links straight to English.
+The site always opens in Thai. A visitor who taps EN stays in English while they move between pages, and the next visit opens in Thai again. `?lang=en` links straight to English.
 
 ## Change the menu
 
@@ -80,7 +79,7 @@ Every piece of text appears twice in each page, side by side. Change both:
 
 GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
 
-Visitors see Thai first, and their choice is remembered. `?lang=th` or `?lang=en` links straight to one language.
+Visitors see Thai first; EN switches for that visit. `?lang=th` or `?lang=en` links straight to one language.
 
 ## Google and search
 

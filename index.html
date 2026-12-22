@@ -35,7 +35,7 @@
       var lang;
       try {
         var q = new URLSearchParams(location.search).get('lang');
-        lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
+        lang = (q === 'th' || q === 'en') ? q : sessionStorage.getItem('glotonito-lang');
       } catch (e) {}
       if (lang !== 'th' && lang !== 'en') {
         lang = 'th';   // Thai first; English when the visitor picks EN
@@ -54,8 +54,7 @@
     (function () {
       var go = { '#menu': 'menu.html', '#sourdough': 'menu.html', '#prices': 'menu.html', '#basket': 'menu.html#basket',
                  '#focaccia': 'menu.html#other', '#bagel': 'menu.html#other', '#other': 'menu.html#other', '#drinks': 'menu.html#other',
-                 '#how': 'info.html#how', '#care': 'bread-care.html', '#faq': 'info.html#faq', '#allergy': 'info.html#allergy',
-                 '#contact': 'info.html#contact' }[location.hash];
+                 '#care': 'bread-care.html', '#allergy': '#faq', '#contact': '#faq' }[location.hash];
       if (go) location.replace(go.replace(/(#.*)?$/, location.search + '$1'));
     })();
   </script>
@@ -137,13 +136,57 @@
   <nav class="stack col" aria-label="Pages / หน้าอื่น ๆ">
     <a class="lp-btn main" href="menu.html#build"><span lang="en">Build your order online</span><span lang="th">เลือกขนมปังและสั่งออนไลน์</span></a>
     <a class="lp-btn" href="this-week.html"><span lang="en">Pre-order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></a>
-    <a class="lp-btn" href="info.html"><span lang="en">How to order, FAQ & allergies</span><span lang="th">วิธีสั่ง คำถามที่พบบ่อย และข้อมูลแพ้อาหาร</span></a>
     <a class="lp-btn" href="bread-care.html"><span lang="en">Bread care</span><span lang="th">วิธีเก็บขนมปัง</span></a>
     <a class="lp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับขนมปัง</span></a>
     <a class="lp-btn" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram @glotonito.sourdough</a>
     <a class="lp-btn" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email us</span><span lang="th">ส่งอีเมลถึงเรา</span></a>
   </nav>
   <!-- /PAGE BUTTONS -->
+
+  <!-- FAQ (home page only) -->
+  <section class="faq2 col" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title"><span lang="en">Questions</span><span lang="th">คำถามที่พบบ่อย</span></h2>
+    <div class="faq-list">
+          <details>
+            <summary><span lang="en">How do I pay?</span><span lang="th">ชำระเงินยังไง</span></summary>
+            <p><span lang="en">PromptPay. Please send the slip in the same chat. You can change or cancel until Wednesday 20:00.</span><span lang="th">พร้อมเพย์ ส่งสลิปในแชทเดียวกันได้เลย เปลี่ยนหรือยกเลิกได้จนถึงพุธ 20:00 น.</span></p>
+            <p data-if="promptPayName" hidden><span lang="en">Account name:</span><span lang="th">ชื่อบัญชี:</span> <strong data-text="promptPayName"></strong></p>
+            <img class="qr" data-if="promptPayQr" data-src="promptPayQr" alt="PromptPay QR code" hidden>
+          </details>
+          <details>
+            <summary><span lang="en">Where do I pick up, or can you deliver?</span><span lang="th">รับที่ไหน หรือส่งได้ไหม</span></summary>
+            <p><span lang="en">Pickup is free at SRT Thung Song Hong station on Sunday morning. Or we send it in Bangkok by LINE MAN or Grab and you pay the actual delivery cost. From 5 Big loaves, delivery in Bangkok is free.</span><span lang="th">รับเองฟรีที่สถานีรถไฟทุ่งสองห้องเช้าวันอาทิตย์ หรือจัดส่งในกรุงเทพฯ ผ่าน LINE MAN หรือ Grab ลูกค้าจ่ายค่าส่งตามจริง สั่งก้อนใหญ่ 5 ก้อนขึ้นไป ส่งฟรีในกรุงเทพฯ</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">What if I haven’t paid by the cut-off?</span><span lang="th">ถ้ายังไม่ได้ชำระตอนปิดรับ</span></summary>
+            <p><span lang="en">The order expires at Wednesday 20:00. You’re welcome to order again for next week’s bake.</span><span lang="th">ออเดอร์จะหมดอายุวันพุธ 20:00 น. สั่งใหม่สำหรับรอบสัปดาห์ถัดไปได้เลย</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Is it gluten-free?</span><span lang="th">ไม่มีกลูเตนไหม</span></summary>
+            <p><span lang="en">No. It isn’t suitable for coeliac disease or a wheat allergy.</span><span lang="th">ไม่ใช่ ไม่เหมาะกับผู้แพ้ข้าวสาลีหรือผู้ป่วยโรคเซลิแอค</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">What’s the difference between Big and Mini?</span><span lang="th">ก้อนใหญ่กับมินิต่างกันยังไง</span></summary>
+            <p><span lang="en">Same bread, two sizes. Big is 950 g of dough and Mini is 475 g, weighed before baking, so the baked loaf is a little lighter. Mini is right for one or two people who want it fresh.</span><span lang="th">ขนมปังเดียวกัน คนละขนาด ก้อนใหญ่ใช้แป้งโด 950 กรัม มินิ 475 กรัม ชั่งก่อนอบ หลังอบน้ำหนักจะเบาลงเล็กน้อย มินิเหมาะกับ 1 ถึง 2 คนที่อยากทานให้หมดตอนยังสด</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Why is it sour and chewy?</span><span lang="th">ทำไมเปรี้ยวและเหนียว</span></summary>
+            <p><span lang="en">That’s the long natural fermentation. No commercial yeast, just our starter.</span><span lang="th">มาจากการหมักธรรมชาติเป็นเวลานาน ไม่ใช้ยีสต์สำเร็จรูป ใช้แค่หัวเชื้อของเรา</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Sliced or whole?</span><span lang="th">หั่นหรือไม่หั่นดี</span></summary>
+            <p><span lang="en">Sliced is easy for toasting and freezing. Whole stays fresh a little longer.</span><span lang="th">แบบหั่นสะดวกปิ้งและแช่แข็ง แบบไม่หั่นจะสดได้นานกว่านิดหน่อย</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Can I order for a gift or a party?</span><span lang="th">สั่งเป็นของขวัญหรืองานเลี้ยงได้ไหม</span></summary>
+            <p><span lang="en">Yes. Message us before Wednesday and we’ll plan it with you.</span><span lang="th">ได้ ทักมาก่อนวันพุธ แล้วเราจะช่วยวางแผนให้</span></p>
+          </details>
+          <details>
+            <summary><span lang="en">Is there a price for big orders?</span><span lang="th">สั่งจำนวนมากมีราคาพิเศษไหม</span></summary>
+            <p><span lang="en">Yes. 5 Big loaves or more: free delivery in Bangkok. 10 Big loaves or more: 10% off plus free delivery in Bangkok. 2 Mini loaves count as 1 Big loaf, and you can mix flavours. One discount per order. For 10 or more, please message us early so we can plan the bake.</span><span lang="th">มี สั่งก้อนใหญ่ 5 ก้อนขึ้นไป ส่งฟรีในกรุงเทพฯ สั่งก้อนใหญ่ 10 ก้อนขึ้นไป ลด 10% และส่งฟรีในกรุงเทพฯ ก้อนมินิ 2 ก้อน นับเป็นก้อนใหญ่ 1 ก้อน คละรสได้ ใช้ส่วนลดได้ 1 อย่างต่อออเดอร์ ถ้าสั่งก้อนใหญ่ 10 ก้อนขึ้นไป ทักมาล่วงหน้าเพื่อให้เราวางแผนรอบอบได้</span></p>
+          </details>
+    </div>
+  </section>
 
   <footer class="simple-foot">
     <p><span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>

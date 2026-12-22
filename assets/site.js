@@ -129,7 +129,7 @@ var SITE = (function () {
     each('[data-set-lang]', function (btn) {
       btn.setAttribute('aria-pressed', String(btn.getAttribute('data-set-lang') === l));
     });
-    if (remember) { try { localStorage.setItem('glotonito-lang', l); } catch (e) {} }
+    if (remember) { try { sessionStorage.setItem('glotonito-lang', l); } catch (e) {}   // this visit only: every new visit opens in Thai }
     listeners.forEach(function (fn) { fn(l); });
   }
 

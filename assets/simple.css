@@ -150,3 +150,7 @@ html[lang="th"] .mt-head h1 { text-transform: none; line-height: 1.25; }
 .stack { display: grid; gap: 12px; margin: 30px auto 0; }
 .stack .lp-btn { font-size: 17px; padding: 14px 18px; }
 body.has-stack { padding-bottom: 80px; }
+
+/* FAQ under the page buttons (home only) */
+.faq2 { margin-top: 34px; }
+.faq2 h2 { font-size: 22px; margin: 0 0 8px; }

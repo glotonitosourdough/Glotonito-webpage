@@ -18,7 +18,7 @@
       var lang;
       try {
         var q = new URLSearchParams(location.search).get('lang');
-        lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
+        lang = (q === 'th' || q === 'en') ? q : sessionStorage.getItem('glotonito-lang');
       } catch (e) {}
       if (lang !== 'th' && lang !== 'en') {
         lang = 'th';   // Thai first; English when the visitor picks EN
@@ -170,7 +170,6 @@
   <nav class="stack col" aria-label="Pages / หน้าอื่น ๆ">
     <a class="lp-btn" href="./"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
     <a class="lp-btn main" href="menu.html#build"><span lang="en">Build your order online</span><span lang="th">เลือกขนมปังและสั่งออนไลน์</span></a>
-    <a class="lp-btn" href="info.html"><span lang="en">How to order, FAQ & allergies</span><span lang="th">วิธีสั่ง คำถามที่พบบ่อย และข้อมูลแพ้อาหาร</span></a>
     <a class="lp-btn" href="bread-care.html"><span lang="en">Bread care</span><span lang="th">วิธีเก็บขนมปัง</span></a>
     <a class="lp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับขนมปัง</span></a>
     <a class="lp-btn" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram @glotonito.sourdough</a>
