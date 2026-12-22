@@ -80,7 +80,7 @@ var MENU = [
   }
 ];
 
-/* Big orders (Mai, 22 Dec 2026). 2 Mini loaves count as 1 loaf.
+/* Big orders (Mai, 22 Dec 2026). 2 Mini loaves count as 1 Big loaf.
    freeDelivery: loaves for free Bangkok delivery; off10: loaves for 10% off + free delivery. */
 var BIG = { freeDelivery: 5, off10: 10, percent: 10, mini: 0.5 };
 
@@ -92,6 +92,6 @@ var WORDS = {
     walnuts: { en: 'walnuts',        th: 'วอลนัท' },
     milk:    { en: 'milk (cheese)',  th: 'นม (ชีส)' }
   },
-  size:  { full: { en: 'Full loaf', th: 'เต็มก้อน' }, half: { en: 'Mini loaf', th: 'มินิ' } },
+  size:  { full: { en: 'Big loaf', th: 'ก้อนใหญ่' }, half: { en: 'Mini loaf', th: 'มินิ' } },
   slice: { sliced: { en: 'Sliced', th: 'หั่น' },      whole: { en: 'Whole', th: 'ไม่หั่น' } }
 };

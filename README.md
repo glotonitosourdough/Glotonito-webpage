@@ -4,8 +4,8 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 
 | File | What it is |
 | --- | --- |
-| `index.html` | Home: a one-column link page (logo, ordering facts card, icon row, big buttons). Old links like `/#menu` or `/#faq` jump to the right page |
-| `menu.html` | One plain price table (Half / Full) with a real crumb photo, then the order builder further down (`#build`) |
+| `index.html` | Home, one page for phones: photo, this week's dates, the menu with Mini and Big prices (`assets/home-menu.js`), big-order deals, how to order, and a LINE button fixed at the bottom. Old links like `/#menu` or `/#faq` jump to the right place |
+| `menu.html` | Build your order: pick loaves, then send the order on LINE (`#build`) |
 | `info.html` | How it works (`#how`), Allergies and FAQ (`#faq`), our story and contact (`#contact`) |
 | `this-week.html` | Pre-order dates: this round, year calendar (Monday first), rules, price table. **Edit the `THIS_WEEK` block near the bottom** to move or skip a week |
 | `bread-care.html` | Bread care. Linked from the FAQ page and the LINE rich menu |
@@ -13,8 +13,9 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 | `assets/site.js` | **Settings** (LINE ID, round dates, pickup, PromptPay) and the language toggle |
 | `assets/order.js` | The order builder (menu page only) |
 | `assets/prices.js` | Draws the price table on the pre-order page from `assets/menu.js` |
-| `assets/menu-table.js` | Draws the plain menu table on the menu page from `assets/menu.js` |
-| `assets/simple.css` | Look of the home, menu and FAQ pages (loaded after `styles.css`) |
+| `assets/home-menu.js` | Draws the home page menu from `assets/menu.js` |
+| `assets/simple.css` | Look of the home, build-your-order and FAQ pages (loaded after `styles.css`) |
+| `assets/photos/hero-home.jpg` | Home page photo (the banner without the Bangkok line) |
 | `assets/logo-round.png` | Round navy logo with the Glotonito script |
 | `assets/styles.css` | Look and colours (Jamonito office palette) |
 | `assets/loaf-line.png` | Mai's one-line loaf drawing |
@@ -44,7 +45,7 @@ Open `assets/menu.js`. Each loaf is one block:
 
 ## Coming soon line
 
-The menu page shows one line, "Coming soon: focaccia, bagels and cold brew" (`id="other"`). Old links ending in `#other`, `#focaccia`, `#bagel` or `#drinks` land on the menu page. Edit the line in `menu.html`.
+The build-your-order page ends with one line, "Coming soon: focaccia, bagels and cold brew" (`id="other"`). Old links ending in `#other`, `#focaccia`, `#bagel` or `#drinks` land on the menu page. Edit the line in `menu.html`.
 
 ## Fill in the settings
 

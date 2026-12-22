@@ -152,18 +152,18 @@
     if (l === 'th') {
       out.push('สวัสดี Glotonito ขอสั่งขนมปังรอบส่ง ' + day + ' ค่ะ/ครับ');
       es.forEach(function (e) { out.push('• ' + describe(e, 'th') + ' × ' + e.qty + ' = ' + baht(e.price)); });
-      if (d.off) out.push('สั่ง 10 ก้อนขึ้นไป ลด 10%: -' + baht(d.off));
+      if (d.off) out.push('สั่งก้อนใหญ่ 10 ก้อนขึ้นไป ลด 10%: -' + baht(d.off));
       out.push('รวมค่าขนมปัง ' + baht(total));
-      if (d.free && state.how === 'delivery') out.push('ส่งฟรีในกรุงเทพฯ (สั่ง 5 ก้อนขึ้นไป)');
+      if (d.free && state.how === 'delivery') out.push('ส่งฟรีในกรุงเทพฯ (ก้อนใหญ่ 5 ก้อนขึ้นไป)');
       out.push(state.how === 'delivery' ? 'จัดส่งที่: ' + (addr || '…') : 'รับเองที่ ' + CONFIG.pickup.th);
       if (name) out.push('ชื่อ: ' + name);
       if (note) out.push('หมายเหตุ: ' + note);
     } else {
       out.push('Hi Glotonito! I’d like to order for ' + day + ':');
       es.forEach(function (e) { out.push('• ' + describe(e, 'en') + ' × ' + e.qty + ' = ' + baht(e.price)); });
-      if (d.off) out.push('10 loaves or more, 10% off: -' + baht(d.off));
+      if (d.off) out.push('10 Big loaves or more, 10% off: -' + baht(d.off));
       out.push('Bread total: ' + baht(total));
-      if (d.free && state.how === 'delivery') out.push('Free Bangkok delivery (5 loaves or more)');
+      if (d.free && state.how === 'delivery') out.push('Free Bangkok delivery (5 Big loaves or more)');
       out.push(state.how === 'delivery' ? 'Delivery to: ' + (addr || '…') : 'Pickup at ' + CONFIG.pickup.en);
       if (name) out.push('Name: ' + name);
       if (note) out.push('Note: ' + note);
@@ -222,7 +222,7 @@
         ? { en: '10% off (-' + baht(d.off) + ') and free Bangkok delivery.', th: 'ลด 10% (-' + baht(d.off) + ') และส่งฟรีในกรุงเทพฯ' }
         : d.free
           ? { en: 'Free Bangkok delivery. Add ' + left.en + ' for 10% off.', th: 'ส่งฟรีในกรุงเทพฯ เพิ่ม' + left.th + ' ลด 10%' }
-          : { en: 'Add ' + left.en + ' for free Bangkok delivery. 2 Minis count as 1 loaf.', th: 'เพิ่ม' + left.th + ' ส่งฟรีในกรุงเทพฯ ก้อนมินิ 2 ก้อน นับเป็น 1 ก้อน' });
+          : { en: 'Add ' + left.en + ' for free Bangkok delivery. 2 Minis count as 1 Big loaf.', th: 'เพิ่ม' + left.th + ' ส่งฟรีในกรุงเทพฯ ก้อนมินิ 2 ก้อน นับเป็นก้อนใหญ่ 1 ก้อน' });
     }
     els.addressRow.hidden = state.how !== 'delivery';
 
