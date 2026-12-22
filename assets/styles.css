@@ -379,3 +379,13 @@ section.section.how { padding: clamp(56px, 8vw, 96px) 0; margin: 0; }   /* the o
 .soon-item .loaf-text p { font-size: 15px; }
 .price-notes { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
 .price-notes li { margin-bottom: 4px; }
+
+/* pickup, delivery and big orders */
+.ways { margin-top: 28px; max-width: 640px; }
+.ways h3 { margin: 0 0 10px; }
+.ways dl { margin: 0; }
+.ways dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(0,33,71,.15); }
+.ways dt { font-weight: 700; }
+.ways dd { margin: 0; }
+.ways p { margin: 10px 0 0; }
+.deal { margin: 6px 0 16px; font-size: 15px; font-weight: 600; color: #8b4a1f; }

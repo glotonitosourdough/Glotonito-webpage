@@ -135,6 +135,17 @@
             <p><span lang="en">Pick it up, or we send it to your door.</span><span lang="th">มารับเอง หรือเราส่งถึงหน้าบ้าน</span></p>
           </li>
         </ol>
+        <!-- pickup, delivery and big orders: keep in step with BIG in assets/menu.js -->
+        <div class="ways" id="delivery">
+          <h3><span lang="en">Pickup, delivery and big orders</span><span lang="th">รับเอง จัดส่ง และสั่งเยอะ</span></h3>
+          <dl>
+            <div><dt><span lang="en">Free pickup</span><span lang="th">รับเองฟรี</span></dt><dd><span lang="en">Sunday morning at SRT Thung Song Hong station.</span><span lang="th">เช้าวันอาทิตย์ ที่สถานีรถไฟทุ่งสองห้อง</span></dd></div>
+            <div><dt><span lang="en">Delivery</span><span lang="th">จัดส่ง</span></dt><dd><span lang="en">Bangkok, by LINE MAN or Grab. You pay the actual delivery cost.</span><span lang="th">ในกรุงเทพฯ ผ่าน LINE MAN หรือ Grab ลูกค้าจ่ายค่าส่งตามจริง</span></dd></div>
+            <div><dt><span lang="en">5 loaves</span><span lang="th">5 ก้อน</span></dt><dd><span lang="en">Free delivery in Bangkok.</span><span lang="th">ส่งฟรีในกรุงเทพฯ</span></dd></div>
+            <div><dt><span lang="en">10 loaves</span><span lang="th">10 ก้อน</span></dt><dd><span lang="en">10% off and free delivery in Bangkok.</span><span lang="th">ลด 10% และส่งฟรีในกรุงเทพฯ</span></dd></div>
+          </dl>
+          <p><span lang="en">2 Mini loaves count as 1 loaf.</span><span lang="th">ก้อนมินิ 2 ก้อน นับเป็น 1 ก้อน</span></p>
+        </div>
       </div>
     </section>
 
@@ -148,7 +159,7 @@
         <!-- Loaves and prices at a glance. assets/prices.js redraws it from assets/menu.js -->
         <div class="price-box">
           <table class="prices">
-            <thead><tr><th><span lang="en">Item</span><span lang="th">รายการ</span></th><th class="p"><span lang="en">Full</span><span lang="th">เต็มก้อน</span></th><th class="p"><span lang="en">Half</span><span lang="th">ครึ่งก้อน</span></th></tr></thead>
+            <thead><tr><th><span lang="en">Item</span><span lang="th">รายการ</span></th><th class="p"><span lang="en">Full</span><span lang="th">เต็มก้อน</span></th><th class="p"><span lang="en">Mini</span><span lang="th">มินิ</span></th></tr></thead>
             <tbody data-price-rows>
               <tr class="group"><td colspan="3">Sourdough · ซาวร์โดว์</td></tr>
               <tr><td>Original · ออริจินัล</td><td class="p">฿290</td><td class="p">฿175</td></tr>
@@ -165,7 +176,9 @@
           </table>
           <ul class="price-notes">
             <li><span lang="en">Prices don’t include delivery. We deliver by Grab or LINE MAN, or pick up free on Sunday morning at SRT Thung Song Hong station.</span><span lang="th">ราคายังไม่รวมค่าจัดส่ง จัดส่งผ่าน Grab หรือ LINE MAN หรือรับฟรีเช้าวันอาทิตย์ที่สถานีรถไฟทุ่งสองห้อง</span></li>
-            <li><span lang="en">Order more than 10 loaves: free delivery in Bangkok.</span><span lang="th">สั่งมากกว่า 10 ก้อน ส่งฟรีในกรุงเทพฯ</span></li>
+            <li><span lang="en">5 loaves or more: free delivery in Bangkok.</span><span lang="th">สั่ง 5 ก้อนขึ้นไป ส่งฟรีในกรุงเทพฯ</span></li>
+        <li><span lang="en">10 loaves or more: 10% off and free delivery in Bangkok.</span><span lang="th">สั่ง 10 ก้อนขึ้นไป ลด 10% และส่งฟรีในกรุงเทพฯ</span> <span lang="en">2 Mini loaves count as 1 loaf.</span><span lang="th">ก้อนมินิ 2 ก้อน นับเป็น 1 ก้อน</span></li>
+        <li><span lang="en">Dough weight before baking: Full 950 g, Mini 475 g.</span><span lang="th">น้ำหนักแป้งโดก่อนอบ: เต็มก้อน 950 กรัม มินิ 475 กรัม</span></li>
             <li><span lang="en">Sliced or whole, your choice. All loaves contain wheat (gluten).</span><span lang="th">เลือกหั่นหรือไม่หั่นได้ ทุกก้อนมีข้าวสาลี (กลูเตน)</span></li>
           </ul>
         </div>
@@ -189,7 +202,7 @@
               <dt><span lang="en">Freezer</span><span lang="th">ช่องแช่แข็ง</span></dt>
               <dd><span lang="en">Slice on day 1 and freeze in an airtight bag, up to 1 month.</span><span lang="th">หั่นตั้งแต่วันแรก แล้วแช่แข็งในถุงซิปได้ 1 เดือน</span></dd>
               <dt><span lang="en">Fridge</span><span lang="th">ตู้เย็น</span></dt>
-              <dd><span lang="en">Please don’t. Bread goes stale fastest there.</span><span lang="th">ไม่แนะนำ เพราะขนมปังจะแห้งแข็งเร็วที่สุด</span></dd>
+              <dd><span lang="en">Plan B only. Seal it well, up to 5 days, and always warm it before eating.</span><span lang="th">แผนสำรองเท่านั้น ปิดให้สนิท ไม่เกิน 5 วัน และอุ่นก่อนทานทุกครั้ง</span></dd>
               <dt><span lang="en">Any mould</span><span lang="th">ถ้าพบเชื้อรา</span></dt>
               <dd><span lang="en">Throw the whole loaf away.</span><span lang="th">ทิ้งทั้งก้อน</span></dd>
             </dl>
@@ -200,7 +213,7 @@
               <dt><span lang="en">Frozen slices</span><span lang="th">แผ่นแช่แข็ง</span></dt>
               <dd><span lang="en">Toast straight from frozen: toaster, pan or air fryer at 180 °C for 3 to 5 minutes.</span><span lang="th">ปิ้งจากช่องแช่แข็งได้เลย ใช้เครื่องปิ้ง กระทะ หรือหม้อทอดไร้น้ำมัน 180 °C 3 ถึง 5 นาที</span></dd>
               <dt><span lang="en">Whole loaf</span><span lang="th">ทั้งก้อน</span></dt>
-              <dd><span lang="en">Thaw in the bag for 2 to 3 hours, then oven at 150 to 180 °C for 10 to 15 minutes.</span><span lang="th">ละลายในถุง 2 ถึง 3 ชั่วโมง แล้วอบ 150 ถึง 180 °C 10 ถึง 15 นาที</span></dd>
+              <dd><span lang="en">Thaw in the bag for 2 to 3 hours, then oven at 180 °C for 10 to 15 minutes.</span><span lang="th">ละลายในถุง 2 ถึง 3 ชั่วโมง แล้วอบ 180 °C 10 ถึง 15 นาที</span></dd>
             </dl>
           </div>
           <div class="care">
@@ -242,7 +255,7 @@
           </details>
           <details>
             <summary><span lang="en">Where do I pick up, or can you deliver?</span><span lang="th">รับที่ไหน หรือส่งได้ไหม</span></summary>
-            <p><span lang="en">Free pickup at SRT Thung Song Hong station on Sunday, or delivery in Bangkok by Grab or LINE MAN at cost.</span><span lang="th">รับฟรีที่สถานีรถไฟทุ่งสองห้องวันอาทิตย์ หรือจัดส่งในกรุงเทพฯ ผ่าน Grab หรือ LINE MAN ค่าส่งตามจริง</span></p>
+            <p><span lang="en">Pickup is free at SRT Thung Song Hong station on Sunday morning. Or we send it in Bangkok by LINE MAN or Grab and you pay the actual delivery cost. From 5 loaves, delivery in Bangkok is free.</span><span lang="th">รับเองฟรีที่สถานีรถไฟทุ่งสองห้องเช้าวันอาทิตย์ หรือจัดส่งในกรุงเทพฯ ผ่าน LINE MAN หรือ Grab ลูกค้าจ่ายค่าส่งตามจริง สั่ง 5 ก้อนขึ้นไป ส่งฟรีในกรุงเทพฯ</span></p>
           </details>
           <details>
             <summary><span lang="en">What if I haven’t paid by the cut-off?</span><span lang="th">ถ้ายังไม่ได้ชำระตอนปิดรับ</span></summary>
@@ -253,8 +266,8 @@
             <p><span lang="en">No. It isn’t suitable for coeliac disease or a wheat allergy.</span><span lang="th">ไม่ใช่ ไม่เหมาะกับผู้แพ้ข้าวสาลีหรือผู้ป่วยโรคเซลิแอค</span></p>
           </details>
           <details>
-            <summary><span lang="en">What’s the difference between full and half?</span><span lang="th">เต็มก้อนกับครึ่งก้อนต่างกันยังไง</span></summary>
-            <p><span lang="en">Same bread, two sizes. Half is right for one or two people who want it fresh.</span><span lang="th">ขนมปังเดียวกัน คนละขนาด ครึ่งก้อนเหมาะกับ 1 ถึง 2 คนที่อยากทานให้หมดตอนยังสด</span></p>
+            <summary><span lang="en">What’s the difference between Full and Mini?</span><span lang="th">เต็มก้อนกับมินิต่างกันยังไง</span></summary>
+            <p><span lang="en">Same bread, two sizes. Full is 950 g of dough and Mini is 475 g, weighed before baking, so the baked loaf is a little lighter. Mini is right for one or two people who want it fresh.</span><span lang="th">ขนมปังเดียวกัน คนละขนาด เต็มก้อนใช้แป้งโด 950 กรัม มินิ 475 กรัม ชั่งก่อนอบ หลังอบน้ำหนักจะเบาลงเล็กน้อย มินิเหมาะกับ 1 ถึง 2 คนที่อยากทานให้หมดตอนยังสด</span></p>
           </details>
           <details>
             <summary><span lang="en">Why is it sour and chewy?</span><span lang="th">ทำไมเปรี้ยวและเหนียว</span></summary>
@@ -270,7 +283,7 @@
           </details>
           <details>
             <summary><span lang="en">Is there a price for big orders?</span><span lang="th">สั่งจำนวนมากมีราคาพิเศษไหม</span></summary>
-            <p><span lang="en">Yes. More than 10 full loaves: free delivery in Bangkok. 20 full loaves or more: 10% off plus free delivery in Bangkok. For 20 or more, please message us early so we can plan an extra bake. Outside Bangkok, the delivery fee may not be covered.</span><span lang="th">มี สั่งมากกว่า 10 ก้อนเต็ม ส่งฟรีในกรุงเทพฯ สั่ง 20 ก้อนเต็มขึ้นไป ลด 10% และส่งฟรีในกรุงเทพฯ ถ้าสั่ง 20 ก้อนขึ้นไป ทักมาล่วงหน้าเพื่อให้เราจัดรอบอบเพิ่มให้ได้ ถ้าส่งนอกกรุงเทพฯ อาจต้องชำระค่าส่งเอง</span></p>
+            <p><span lang="en">Yes. 5 loaves or more: free delivery in Bangkok. 10 loaves or more: 10% off plus free delivery in Bangkok. 2 Mini loaves count as 1 loaf, and you can mix flavours. One discount per order. For 10 or more, please message us early so we can plan the bake.</span><span lang="th">มี สั่ง 5 ก้อนขึ้นไป ส่งฟรีในกรุงเทพฯ สั่ง 10 ก้อนขึ้นไป ลด 10% และส่งฟรีในกรุงเทพฯ ก้อนมินิ 2 ก้อน นับเป็น 1 ก้อน คละรสได้ ใช้ส่วนลดได้ 1 อย่างต่อออเดอร์ ถ้าสั่ง 10 ก้อนขึ้นไป ทักมาล่วงหน้าเพื่อให้เราวางแผนรอบอบได้</span></p>
           </details>
         </div>
       </div>

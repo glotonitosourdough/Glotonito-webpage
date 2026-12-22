@@ -98,6 +98,7 @@
     empty: basketEl.querySelector('.empty'),
     filled: basketEl.querySelector('.filled'),
     total: basketEl.querySelector('[data-total]'),
+    deal: basketEl.querySelector('[data-deal]'),
     name: document.getElementById('o-name'),
     address: document.getElementById('o-address'),
     addressRow: document.getElementById('address-row'),
@@ -130,6 +131,14 @@
     }).sort(function (a, b) { return loaves.indexOf(a.loaf) - loaves.indexOf(b.loaf); });
   }
 
+  /* big orders: numbers live in BIG in assets/menu.js */
+  function deal(es) {
+    var loaves = es.reduce(function (s, e) { return s + e.qty * (e.size === 'half' ? BIG.mini : 1); }, 0);
+    var sub = es.reduce(function (s, e) { return s + e.price; }, 0);
+    var off = loaves >= BIG.off10 ? sub * BIG.percent / 100 : 0;
+    return { loaves: loaves, free: loaves >= BIG.freeDelivery, off: off, sub: sub, total: sub - off };
+  }
+
   function describe(e, l) {
     return e.loaf.name[l] + (l === 'th' ? ' ' : ', ') +
       WORDS.size[e.size][l].toLowerCase() + (l === 'th' ? ' ' : ', ') + WORDS.slice[e.slice][l].toLowerCase();
@@ -137,20 +146,24 @@
 
   function message(l) {
     var es = entries(), r = SITE.round(), day = SITE.fmt(r.delivery, false, l);
-    var total = es.reduce(function (s, e) { return s + e.price; }, 0);
+    var d = deal(es), total = d.total;
     var name = els.name.value.trim(), addr = els.address.value.trim(), note = els.note.value.trim();
     var out = [];
     if (l === 'th') {
       out.push('สวัสดี Glotonito ขอสั่งขนมปังรอบส่ง ' + day + ' ค่ะ/ครับ');
       es.forEach(function (e) { out.push('• ' + describe(e, 'th') + ' × ' + e.qty + ' = ' + baht(e.price)); });
+      if (d.off) out.push('สั่ง 10 ก้อนขึ้นไป ลด 10%: -' + baht(d.off));
       out.push('รวมค่าขนมปัง ' + baht(total));
+      if (d.free && state.how === 'delivery') out.push('ส่งฟรีในกรุงเทพฯ (สั่ง 5 ก้อนขึ้นไป)');
       out.push(state.how === 'delivery' ? 'จัดส่งที่: ' + (addr || '…') : 'รับเองที่ ' + CONFIG.pickup.th);
       if (name) out.push('ชื่อ: ' + name);
       if (note) out.push('หมายเหตุ: ' + note);
     } else {
       out.push('Hi Glotonito! I’d like to order for ' + day + ':');
       es.forEach(function (e) { out.push('• ' + describe(e, 'en') + ' × ' + e.qty + ' = ' + baht(e.price)); });
+      if (d.off) out.push('10 loaves or more, 10% off: -' + baht(d.off));
       out.push('Bread total: ' + baht(total));
+      if (d.free && state.how === 'delivery') out.push('Free Bangkok delivery (5 loaves or more)');
       out.push(state.how === 'delivery' ? 'Delivery to: ' + (addr || '…') : 'Pickup at ' + CONFIG.pickup.en);
       if (name) out.push('Name: ' + name);
       if (note) out.push('Note: ' + note);
@@ -174,7 +187,7 @@
   function render() {
     var es = entries();
     var count = es.reduce(function (s, e) { return s + e.qty; }, 0);
-    var total = es.reduce(function (s, e) { return s + e.price; }, 0);
+    var d = deal(es), total = d.total;
 
     list.querySelectorAll('.loaf').forEach(function (row) {
       var id = row.getAttribute('data-id'), p = state.pick[id];
@@ -201,6 +214,16 @@
         '</span><span class="line-price">' + baht(e.price) + '</span></li>';
     }).join('');
     els.total.textContent = baht(total);
+    if (els.deal) {
+      var n = (d.free ? BIG.off10 : BIG.freeDelivery) - d.loaves;
+      // 2 Minis = 1 loaf, so half a loaf left means one more Mini
+      var left = n === BIG.mini ? { en: '1 Mini', th: 'มินิ 1 ก้อน' } : { en: n + ' more', th: 'อีก ' + n + ' ก้อน' };
+      els.deal.innerHTML = both(d.off
+        ? { en: '10% off (-' + baht(d.off) + ') and free Bangkok delivery.', th: 'ลด 10% (-' + baht(d.off) + ') และส่งฟรีในกรุงเทพฯ' }
+        : d.free
+          ? { en: 'Free Bangkok delivery. Add ' + left.en + ' for 10% off.', th: 'ส่งฟรีในกรุงเทพฯ เพิ่ม' + left.th + ' ลด 10%' }
+          : { en: 'Add ' + left.en + ' for free Bangkok delivery. 2 Minis count as 1 loaf.', th: 'เพิ่ม' + left.th + ' ส่งฟรีในกรุงเทพฯ ก้อนมินิ 2 ก้อน นับเป็น 1 ก้อน' });
+    }
     els.addressRow.hidden = state.how !== 'delivery';
 
     els.bar.classList.toggle('has-items', count > 0);
