@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="Glotonito Sourdough · Born in Oxford, baked in Thailand" data-title-th="Glotonito Sourdough · เกิดที่ออกซ์ฟอร์ด อบที่ไทย" data-desc-en="Small-batch sourdough baked once a week in Bangkok, by pre-order. Orders close Wednesday 20:00, bread arrives Sunday." data-desc-th="ซาวร์โดว์โฮมเมด อบสัปดาห์ละรอบในกรุงเทพฯ รับพรีออเดอร์ ปิดรับวันพุธ 20:00 น. ส่งวันอาทิตย์">
+<html lang="th" data-title-en="Glotonito Sourdough · Born in Oxford, baked in Thailand" data-title-th="Glotonito Sourdough · เกิดที่ออกซ์ฟอร์ด อบที่ไทย" data-desc-en="Small-batch sourdough baked once a week in Bangkok, by pre-order. Orders close Wednesday 20:00, bread arrives Sunday." data-desc-th="ซาวร์โดว์โฮมเมด อบสัปดาห์ละรอบในกรุงเทพฯ รับพรีออเดอร์ ปิดรับวันพุธ 20:00 น. ส่งวันอาทิตย์">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,7 +38,7 @@
         lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
       } catch (e) {}
       if (lang !== 'th' && lang !== 'en') {
-        lang = (navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+        lang = 'th';   // Thai first; English when the visitor picks EN
       }
       document.documentElement.lang = lang;
     })();
@@ -60,12 +60,12 @@
     })();
   </script>
 </head>
-<body class="simple home">
+<body class="simple home has-stack">
   <header class="hero2">
     <img class="hero2-pic" src="assets/photos/hero-home.jpg" alt="Glotonito sourdough bakery, est. 2026, written over one of our loaves" width="940" height="720">
     <div class="lang-toggle hero2-lang" role="group" aria-label="Language / ภาษา">
-      <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-      <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-set-lang="th" aria-pressed="true">ไทย</button>
     </div>
   </header>
 
@@ -91,14 +91,14 @@
       <div class="menu2-head">
         <h1 id="menu-title"><span lang="en">This week’s loaves</span><span lang="th">ขนมปังรอบนี้</span></h1>
       </div>
-      <div class="menu2-cols" aria-hidden="true"><span></span><span></span><span><span lang="en">Mini</span><span lang="th">มินิ</span></span><span><span lang="en">Big</span><span lang="th">ใหญ่</span></span></div>
+      <div class="menu2-cols" aria-hidden="true"><span></span><span></span><span><span lang="en">Big</span><span lang="th">ใหญ่</span></span><span><span lang="en">Mini</span><span lang="th">มินิ</span></span></div>
       <!-- assets/home-menu.js redraws this list from assets/menu.js; this copy is for Google -->
       <ul class="menu2-list" data-home-menu>
-        <li><img src="assets/photos/original-loaf.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Original</span><span lang="th">ออริจินัล</span></span><span class="m-p">175</span><span class="m-p">290</span></li>
-        <li><img src="assets/photos/wholegrain.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Multigrain</span><span lang="th">มัลติเกรน</span><small><span lang="en">Contains sesame</span><span lang="th">มีงา</span></small></span><span class="m-p">185</span><span class="m-p">310</span></li>
-        <li><span class="m-pic-empty"></span><span class="m-name"><span lang="en">Sesame</span><span lang="th">งา</span><small><span lang="en">Contains sesame</span><span lang="th">มีงา</span></small></span><span class="m-p">185</span><span class="m-p">310</span></li>
-        <li><img src="assets/photos/walnut-cranberry.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Walnut cranberry</span><span lang="th">วอลนัทแครนเบอร์รี่</span><small><span lang="en">Contains walnuts</span><span lang="th">มีวอลนัท</span></small></span><span class="m-p">230</span><span class="m-p">365</span></li>
-        <li><img src="assets/photos/cheddar-jalapeno.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Cheddar jalapeño</span><span lang="th">เชดดาร์ฮาลาปิโน่</span><small><span lang="en">Contains milk (cheese)</span><span lang="th">มีนม (ชีส)</span></small></span><span class="m-p">230</span><span class="m-p">365</span></li>
+        <li><img src="assets/photos/original-loaf.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Original</span><span lang="th">ออริจินัล</span></span><span class="m-p">290</span><span class="m-p">175</span></li>
+        <li><img src="assets/photos/wholegrain.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Multigrain</span><span lang="th">มัลติเกรน</span><small><span lang="en">Contains sesame</span><span lang="th">มีงา</span></small></span><span class="m-p">310</span><span class="m-p">185</span></li>
+        <li><span class="m-pic-empty"></span><span class="m-name"><span lang="en">Sesame</span><span lang="th">งา</span><small><span lang="en">Contains sesame</span><span lang="th">มีงา</span></small></span><span class="m-p">310</span><span class="m-p">185</span></li>
+        <li><img src="assets/photos/walnut-cranberry.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Walnut cranberry</span><span lang="th">วอลนัทแครนเบอร์รี่</span><small><span lang="en">Contains walnuts</span><span lang="th">มีวอลนัท</span></small></span><span class="m-p">365</span><span class="m-p">230</span></li>
+        <li><img src="assets/photos/cheddar-jalapeno.jpg" alt="" loading="lazy"><span class="m-name"><span lang="en">Cheddar jalapeño</span><span lang="th">เชดดาร์ฮาลาปิโน่</span><small><span lang="en">Contains milk (cheese)</span><span lang="th">มีนม (ชีส)</span></small></span><span class="m-p">365</span><span class="m-p">230</span></li>
       </ul>
       <p class="menu2-foot">
         <span lang="en">Baht. Big 950 g, Mini 475 g of dough. Every loaf: 100% Glotonito starter, no commercial yeast. All contain wheat.</span>
@@ -123,24 +123,27 @@
         <li><b><span lang="en">Choose</span><span lang="th">เลือก</span></b>
           <span><span lang="en">Flavour, Big or Mini, sliced or whole, and how many.</span><span lang="th">รสชาติ ก้อนใหญ่หรือมินิ หั่นหรือไม่หั่น และจำนวน</span></span></li>
         <li><b><span lang="en">Tell us</span><span lang="th">ส่งออเดอร์</span></b>
-          <span><span lang="en">Message us on LINE @glotonito, or build your order below and send it.</span><span lang="th">ทักมาที่ LINE @glotonito หรือเลือกขนมปังด้านล่างแล้วกดส่ง</span></span></li>
+          <span><span lang="en">Message us on LINE @glotonito, or build your order online and send it.</span><span lang="th">ทักมาที่ LINE @glotonito หรือเลือกขนมปังออนไลน์แล้วกดส่ง</span></span></li>
         <li><b><span lang="en">Pay by Wed 20:00</span><span lang="th">โอนภายในพุธ 20:00 น.</span></b>
           <span><span lang="en">Transfer by PromptPay and send the slip. Unpaid orders expire at 20:00.</span><span lang="th">โอนพร้อมเพย์แล้วส่งสลิป ออเดอร์ที่ยังไม่โอนจะหมดอายุตอน 20:00 น.</span></span></li>
         <li><b><span lang="en">Sunday: get your bread</span><span lang="th">วันอาทิตย์: รับขนมปัง</span></b>
           <span><span lang="en">Free pickup at SRT Thung Song Hong station, or delivery in Bangkok by LINE MAN or Grab (fee at cost, free from 5 Big loaves).</span><span lang="th">รับฟรีที่สถานีรถไฟทุ่งสองห้อง หรือจัดส่งในกรุงเทพฯ ผ่าน LINE MAN หรือ Grab (ค่าส่งตามจริง ฟรีเมื่อสั่งก้อนใหญ่ 5 ก้อนขึ้นไป)</span></span></li>
       </ol>
-      <a class="build-link" href="menu.html#build"><span lang="en">Build your order online</span><span lang="th">เลือกขนมปังและสั่งออนไลน์</span> <span aria-hidden="true">→</span></a>
     </section>
 
-    <nav class="more" aria-label="More / เพิ่มเติม">
-      <a href="this-week.html"><span lang="en">Pre-order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></a>
-      <a href="info.html#faq"><span lang="en">FAQ &amp; allergies</span><span lang="th">คำถามและข้อมูลแพ้อาหาร</span></a>
-      <a href="bread-care.html"><span lang="en">Bread care</span><span lang="th">วิธีเก็บขนมปัง</span></a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับ</span></a>
-      <a data-href="instagramUrl" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram</a>
-      <a data-href="emailUrl" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email</span><span lang="th">อีเมล</span></a>
-    </nav>
   </main>
+
+  <!-- PAGE BUTTONS: the same list on every page, minus the page itself (made from one list; keep the order) -->
+  <nav class="stack col" aria-label="Pages / หน้าอื่น ๆ">
+    <a class="lp-btn main" href="menu.html#build"><span lang="en">Build your order online</span><span lang="th">เลือกขนมปังและสั่งออนไลน์</span></a>
+    <a class="lp-btn" href="this-week.html"><span lang="en">Pre-order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></a>
+    <a class="lp-btn" href="info.html"><span lang="en">How to order, FAQ & allergies</span><span lang="th">วิธีสั่ง คำถามที่พบบ่อย และข้อมูลแพ้อาหาร</span></a>
+    <a class="lp-btn" href="bread-care.html"><span lang="en">Bread care</span><span lang="th">วิธีเก็บขนมปัง</span></a>
+    <a class="lp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับขนมปัง</span></a>
+    <a class="lp-btn" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram @glotonito.sourdough</a>
+    <a class="lp-btn" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email us</span><span lang="th">ส่งอีเมลถึงเรา</span></a>
+  </nav>
+  <!-- /PAGE BUTTONS -->
 
   <footer class="simple-foot">
     <p><span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>

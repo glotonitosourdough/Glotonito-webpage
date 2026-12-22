@@ -1,4 +1,4 @@
-/* Draws the home page menu (photo, name, Mini and Big price) from assets/menu.js.
+/* Draws the home page menu (photo, name, Big and Mini price) from assets/menu.js.
    Change loaves and prices in assets/menu.js, not here. */
 (function () {
   var list = document.querySelector('[data-home-menu]');

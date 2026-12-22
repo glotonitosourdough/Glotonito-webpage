@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="Bread care · Glotonito Sourdough" data-title-th="วิธีเก็บขนมปัง · Glotonito Sourdough" data-desc-en="How to keep your Glotonito sourdough fresh, freeze it, warm it up, and ways to eat it." data-desc-th="วิธีเก็บซาวร์โดว์ Glotonito ให้สด แช่แข็ง อุ่น และไอเดียทาน">
+<html lang="th" data-title-en="Bread care · Glotonito Sourdough" data-title-th="วิธีเก็บขนมปัง · Glotonito Sourdough" data-desc-en="How to keep your Glotonito sourdough fresh, freeze it, warm it up, and ways to eat it." data-desc-th="วิธีเก็บซาวร์โดว์ Glotonito ให้สด แช่แข็ง อุ่น และไอเดียทาน">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
         lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
       } catch (e) {}
       if (lang !== 'th' && lang !== 'en') {
-        lang = (navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+        lang = 'th';   // Thai first; English when the visitor picks EN
       }
       document.documentElement.lang = lang;
     })();
@@ -33,29 +33,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Noto+Sans+Thai:wght@400;500;700&family=Noto+Serif+Thai:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/simple.css">
 </head>
-<body class="plain">
+<body class="plain simple has-stack">
   <a class="skip" href="#main"><span lang="en">Skip to content</span><span lang="th">ข้ามไปยังเนื้อหา</span></a>
 
-  <header class="site-header">
-    <div class="wrap header-row">
-      <a class="brand" href="./" aria-label="Glotonito Sourdough home">
-        <span class="brand-name">GLOTONITO</span>
-        <span class="brand-sub">SOURDOUGH · EST. 2026</span>
-      </a>
-      <nav class="site-nav" aria-label="Pages">
-        <a href="./"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
-        <a href="menu.html"><span lang="en">Menu</span><span lang="th">เมนู</span></a>
-        <a href="this-week.html"><span lang="en">Pre-order dates</span><span lang="th">รอบสั่ง</span></a>
-      </nav>
-      <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
-          <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
-        </div>
+  <div class="topbar">
+    <div class="col">
+      <a class="back" href="./" aria-label="Glotonito home / หน้าแรก"><img src="assets/logo-round.png" alt="" width="40" height="40"></a>
+      <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="th" aria-pressed="true">ไทย</button>
       </div>
     </div>
-  </header>
+  </div>
 
   <main id="main">
     <!-- ───────── Bread care ───────── -->
@@ -103,12 +94,27 @@
 
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <p><span class="footer-brand">GLOTONITO</span> <span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>
-      <p>© 2026 Glotonito Sourdough</p>
-    </div>
+  <!-- PAGE BUTTONS: the same list on every page, minus the page itself (made from one list; keep the order) -->
+  <nav class="stack col" aria-label="Pages / หน้าอื่น ๆ">
+    <a class="lp-btn" href="./"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+    <a class="lp-btn main" href="menu.html#build"><span lang="en">Build your order online</span><span lang="th">เลือกขนมปังและสั่งออนไลน์</span></a>
+    <a class="lp-btn" href="this-week.html"><span lang="en">Pre-order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></a>
+    <a class="lp-btn" href="info.html"><span lang="en">How to order, FAQ & allergies</span><span lang="th">วิธีสั่ง คำถามที่พบบ่อย และข้อมูลแพ้อาหาร</span></a>
+    <a class="lp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับขนมปัง</span></a>
+    <a class="lp-btn" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram @glotonito.sourdough</a>
+    <a class="lp-btn" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email us</span><span lang="th">ส่งอีเมลถึงเรา</span></a>
+  </nav>
+  <!-- /PAGE BUTTONS -->
+
+  <footer class="simple-foot">
+    <p><span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>
+    <p>© 2026 Glotonito Sourdough</p>
   </footer>
+
+  <!-- Always-there LINE button on phones -->
+  <a class="line-bar" data-href="lineUrl" href="https://line.me/R/ti/p/%40glotonito" target="_blank" rel="noopener">
+    <span lang="en">Order on LINE</span><span lang="th">สั่งทาง LINE</span> <small>@glotonito</small>
+  </a>
 
   <script src="assets/menu.js"></script>
   <script src="assets/site.js"></script>

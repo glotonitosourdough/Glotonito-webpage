@@ -21,7 +21,9 @@ A small site in English and Thai, served by GitHub Pages. There's no build step:
 | `assets/loaf-line.png` | Mai's one-line loaf drawing |
 | `assets/photos/` | Real loaf photos, square, about 900 px |
 
-The home, menu and FAQ pages have a thin top bar (Home and EN/ไทย). The pre-order and bread care pages keep the older top menu (Home, Menu, Pre-order dates). To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, and add it to the header menu on every page and to `sitemap.xml`.
+Every page has the same frame: a thin top bar (logo and EN/ไทย), then the page, then the **page buttons** (one button per line), the footer and a green Order on LINE bar (not on the build-your-order page, which has its own basket bar). The page buttons are the same list in the same order on every page, leaving out the page you're on: Home, Build your order online, Pre-order calendar, How to order/FAQ, Bread care, Pickup point map, Instagram, Email. They sit between the `<!-- PAGE BUTTONS -->` comments; change a button on every page the same way. To add a page, copy one page, change its `<title>`, the `data-title-*`/`data-desc-*` on `<html>`, its canonical/og:url, add its button to every page and add it to `sitemap.xml`.
+
+The site opens in Thai. Visitors who tap EN stay in English on their next visit. `?lang=en` links straight to English.
 
 ## Change the menu
 
@@ -78,7 +80,7 @@ Every piece of text appears twice in each page, side by side. Change both:
 
 GitHub: **Settings → Pages → Deploy from a branch → `main` / `(root)`**.
 
-Visitors see Thai if their browser is Thai, otherwise English, and their choice is remembered. `?lang=th` or `?lang=en` links straight to one language.
+Visitors see Thai first, and their choice is remembered. `?lang=th` or `?lang=en` links straight to one language.
 
 ## Google and search
 

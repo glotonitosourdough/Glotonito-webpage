@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-title-en="Menu · Glotonito Sourdough" data-title-th="เมนู · Glotonito Sourdough" data-desc-en="Glotonito sourdough menu and prices: Original, Multigrain, Sesame, Walnut cranberry, Cheddar jalapeño. Build your order and send it on LINE." data-desc-th="เมนูและราคาซาวร์โดว์ Glotonito เลือกขนมปังแล้วส่งออเดอร์ทาง LINE">
+<html lang="th" data-title-en="Menu · Glotonito Sourdough" data-title-th="เมนู · Glotonito Sourdough" data-desc-en="Glotonito sourdough menu and prices: Original, Multigrain, Sesame, Walnut cranberry, Cheddar jalapeño. Build your order and send it on LINE." data-desc-th="เมนูและราคาซาวร์โดว์ Glotonito เลือกขนมปังแล้วส่งออเดอร์ทาง LINE">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,7 @@
         lang = (q === 'th' || q === 'en') ? q : localStorage.getItem('glotonito-lang');
       } catch (e) {}
       if (lang !== 'th' && lang !== 'en') {
-        lang = (navigator.language || '').toLowerCase().indexOf('th') === 0 ? 'th' : 'en';
+        lang = 'th';   // Thai first; English when the visitor picks EN
       }
       document.documentElement.lang = lang;
     })();
@@ -35,13 +35,13 @@
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/simple.css">
 </head>
-<body class="simple">
+<body class="simple has-stack">
   <div class="topbar">
     <div class="col">
-      <a class="back" href="./"><img src="assets/logo-round.png" alt="" width="40" height="40"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+      <a class="back" href="./" aria-label="Glotonito home / หน้าแรก"><img src="assets/logo-round.png" alt="" width="40" height="40"></a>
       <div class="lang-toggle" role="group" aria-label="Language / ภาษา">
-        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-set-lang="th" aria-pressed="false">ไทย</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="th" aria-pressed="true">ไทย</button>
       </div>
     </div>
   </div>
@@ -128,6 +128,18 @@
 
     <p class="mt-soon" id="other"><b><span lang="en">Coming soon:</span><span lang="th">เร็ว ๆ นี้:</span></b> <span lang="en">focaccia, bagels and cold brew</span><span lang="th">โฟคาเชีย เบเกิล และโคลด์บรูว์</span></p>
   </main>
+
+  <!-- PAGE BUTTONS: the same list on every page, minus the page itself (made from one list; keep the order) -->
+  <nav class="stack col" aria-label="Pages / หน้าอื่น ๆ">
+    <a class="lp-btn" href="./"><span lang="en">Home</span><span lang="th">หน้าแรก</span></a>
+    <a class="lp-btn" href="this-week.html"><span lang="en">Pre-order calendar</span><span lang="th">ปฏิทินรอบสั่ง</span></a>
+    <a class="lp-btn" href="info.html"><span lang="en">How to order, FAQ & allergies</span><span lang="th">วิธีสั่ง คำถามที่พบบ่อย และข้อมูลแพ้อาหาร</span></a>
+    <a class="lp-btn" href="bread-care.html"><span lang="en">Bread care</span><span lang="th">วิธีเก็บขนมปัง</span></a>
+    <a class="lp-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thung+Song+Hong+railway+station+Bangkok" target="_blank" rel="noopener"><span lang="en">Pickup point map</span><span lang="th">แผนที่จุดรับขนมปัง</span></a>
+    <a class="lp-btn" href="https://www.instagram.com/glotonito.sourdough/" target="_blank" rel="noopener">Instagram @glotonito.sourdough</a>
+    <a class="lp-btn" href="mailto:glotonito.sourdough@gmail.com"><span lang="en">Email us</span><span lang="th">ส่งอีเมลถึงเรา</span></a>
+  </nav>
+  <!-- /PAGE BUTTONS -->
 
   <footer class="simple-foot">
     <p><span lang="en">Born in Oxford, baked in Thailand.</span><span lang="th">เกิดที่ออกซ์ฟอร์ด อบที่ไทย</span></p>
