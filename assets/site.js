@@ -110,11 +110,11 @@ var SITE = (function () {
   /* ---------- language toggle ---------- */
   var META = {
     en: {
-      title: 'Glotonito Sourdough · Born in Oxford, baked in Thailand',
+      title: 'Sourdough bread in Bangkok, by pre-order · Glotonito Sourdough',
       description: 'Small-batch sourdough baked once a week in Bangkok, by pre-order. Orders close Wednesday 20:00, bread arrives Sunday.'
     },
     th: {
-      title: 'Glotonito Sourdough · เกิดที่ออกซ์ฟอร์ด อบที่ไทย',
+      title: 'ขนมปังซาวร์โดว์โฮมเมด กรุงเทพฯ สั่งล่วงหน้า · Glotonito Sourdough',
       description: 'ซาวร์โดว์โฮมเมด อบสัปดาห์ละรอบในกรุงเทพฯ รับพรีออเดอร์ ปิดรับวันพุธ 20:00 น. ส่งวันอาทิตย์'
     }
   };
